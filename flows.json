@@ -1,1 +1,10 @@
-[]
+[
+    {
+        "id": "b05e36b2d9e5523e",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    }
+]
