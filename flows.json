@@ -1,10 +1,37 @@
 [
     {
-        "id": "b05e36b2d9e5523e",
+        "id": "2570c1d18fced7bb",
         "type": "tab",
         "label": "Flow 1",
         "disabled": false,
         "info": "",
         "env": []
+    },
+    {
+        "id": "ab24879e014289db",
+        "type": "inject",
+        "z": "2570c1d18fced7bb",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 440,
+        "y": 200,
+        "wires": [
+            []
+        ]
     }
 ]
