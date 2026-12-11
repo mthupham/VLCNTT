@@ -11,7 +11,7 @@
   "uibuilder": {
     "packages": {}
   },
-  "path": "C:\\Users\\VO MINH KHANG\\.node-red\\projects\\VLCNTT\\uibuilder",
+  "path": "/Users/mthu/.node-red/projects/VLCNTT/uibuilder",
   "devDependencies": {},
   "peerDependencies": {},
   "_id": "uib_root@7.7.4",
