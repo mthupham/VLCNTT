@@ -1124,7 +1124,7 @@
         "y": 40,
         "wires": [
             [
-                "1acd40ec46cfc3ea"
+                "1ad9f42ace44b5c3"
             ]
         ]
     },
@@ -1147,25 +1147,14 @@
         ]
     },
     {
-        "id": "1acd40ec46cfc3ea",
-        "type": "http request",
+        "id": "1ad9f42ace44b5c3",
+        "type": "http response",
         "z": "ae_tab",
         "name": "",
-        "method": "GET",
-        "ret": "txt",
-        "paytoqs": "ignore",
-        "url": "",
-        "tls": "",
-        "persist": false,
-        "proxy": "",
-        "insecureHTTPParser": false,
-        "authType": "",
-        "senderr": false,
-        "headers": [],
-        "x": 550,
+        "statusCode": "",
+        "headers": {},
+        "x": 670,
         "y": 40,
-        "wires": [
-            []
-        ]
+        "wires": []
     }
 ]
