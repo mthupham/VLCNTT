@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: aerosense-backend
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/config
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      # --- bi mat: nhap tren Render Dashboard (sync: false = khong luu trong repo) ---
+      - key: ONESIGNAL_APP_ID
+        sync: false
+      - key: ONESIGNAL_API_KEY
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: DEVICE_ID
+        sync: false
+      - key: ADMIN_PASSWORD_HASH
+        sync: false

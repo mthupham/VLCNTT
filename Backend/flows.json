@@ -44,12 +44,12 @@
             },
             {
                 "name": "ONESIGNAL_APP_ID",
-                "value": "PASTE_ONESIGNAL_APP_ID",
+                "value": "30ba1d9c-adf7-408e-9257-c9886b76f8b0",
                 "type": "str"
             },
             {
                 "name": "ONESIGNAL_API_KEY",
-                "value": "PASTE_ONESIGNAL_REST_API_KEY",
+                "value": "os_v2_app_gc5b3hfn65ai5esxzgegw5xywdghr22vg53ugtfyxkxfpoompwxcxp37zstynyyafcythgd27s4rmchfr5vdnle5bbceh65gea5pnxq",
                 "type": "str"
             },
             {

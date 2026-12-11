@@ -1,0 +1,30 @@
+// Node-RED settings cho Render.com
+// - Cong lay tu bien PORT cua Render
+// - Editor chi bat khi co ADMIN_PASSWORD_HASH (dang nhap bang mat khau), dat o /admin
+// - Khong luu bi mat trong repo: moi key lay tu Environment cua Render
+
+const adminHash = process.env.ADMIN_PASSWORD_HASH;
+
+module.exports = {
+  flowFile: 'flows.json',
+  uiPort: process.env.PORT || 1880,
+
+  // Neu khong dat mat khau -> TAT HAN editor (backend van chay binh thuong)
+  httpAdminRoot: adminHash ? '/admin' : false,
+  adminAuth: adminHash ? {
+    type: 'credentials',
+    users: [{
+      username: process.env.ADMIN_USER || 'admin',
+      password: adminHash,
+      permissions: '*'
+    }]
+  } : undefined,
+
+  // Trang web (/home, /mainmenu, /api/...) phuc vu o goc "/"
+  httpNodeRoot: '/',
+
+  credentialSecret: process.env.CREDENTIAL_SECRET || false,
+  editorTheme: { projects: { enabled: false } },
+  functionExternalModules: false,
+  logging: { console: { level: 'info', metrics: false, audit: false } }
+};
