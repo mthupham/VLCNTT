@@ -1,0 +1,1160 @@
+[
+    {
+        "id": "df8205a60582f610",
+        "type": "tab",
+        "label": "Authentication",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "24038d46fa73eba6",
+        "type": "tab",
+        "label": "Dashboard",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "ae_tab",
+        "type": "tab",
+        "label": "IR / Sensor / Chart / Push",
+        "disabled": false,
+        "info": "Sua cac bien moi truong o Tab properties > Environment Variables.",
+        "env": [
+            {
+                "name": "DEVICE_ID",
+                "value": "aerosense012414",
+                "type": "str"
+            },
+            {
+                "name": "SUPABASE_URL",
+                "value": "https://zyjumoyvrjykqzhnkmsn.supabase.co",
+                "type": "str"
+            },
+            {
+                "name": "SUPABASE_ANON_KEY",
+                "value": "sb_publishable_qziZvAbJhcbZp4Hyb89h1w_nzHEbGcF",
+                "type": "str"
+            },
+            {
+                "name": "SAVE_MIN",
+                "value": "5",
+                "type": "str"
+            },
+            {
+                "name": "ONESIGNAL_APP_ID",
+                "value": "PASTE_ONESIGNAL_APP_ID",
+                "type": "str"
+            },
+            {
+                "name": "ONESIGNAL_API_KEY",
+                "value": "PASTE_ONESIGNAL_REST_API_KEY",
+                "type": "str"
+            },
+            {
+                "name": "DELTA_ALERT",
+                "value": "5",
+                "type": "str"
+            },
+            {
+                "name": "ALERT_COOLDOWN_MIN",
+                "value": "30",
+                "type": "str"
+            },
+            {
+                "name": "SUMMARY_MIN",
+                "value": "60",
+                "type": "str"
+            }
+        ]
+    },
+    {
+        "id": "0265e993949a7467",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "2949027f22541036",
+        "type": "ui-base",
+        "name": "UI Name",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": true
+    },
+    {
+        "id": "ae_broker",
+        "type": "mqtt-broker",
+        "name": "HiveMQ public",
+        "broker": "broker.hivemq.com",
+        "port": "1883",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "223a2e3f92f9a452",
+        "type": "http in",
+        "z": "df8205a60582f610",
+        "name": "GET /home",
+        "url": "/home",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 450,
+        "y": 140,
+        "wires": [
+            [
+                "a99b4d5cc2f9a324"
+            ]
+        ]
+    },
+    {
+        "id": "a99b4d5cc2f9a324",
+        "type": "template",
+        "z": "df8205a60582f610",
+        "name": "Render Full HTML Page",
+        "field": "payload",
+        "fieldType": "msg",
+        "format": "html",
+        "syntax": "mustache",
+        "template": "<!DOCTYPE html>\n<html lang=\"en\">\n\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>AeroSense - Authentication</title>\n  <script src=\"https://cdn.tailwindcss.com\"></script>\n  <style>\n    * {\n      box-sizing: border-box;\n      font-family: system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif;\n    }\n\n    body {\n      background-color: #f4f3ee;\n      color: #340d1a;\n      margin: 0;\n      padding: 0;\n      min-height: 100vh;\n      display: flex;\n      flex-direction: column;\n    }\n\n    .header-background {\n      background-color: #48372f;\n      width: 100%;\n      display: flex;\n      justify-content: space-between;\n      align-items: center;\n      padding: 12px 28px;\n      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);\n      z-index: 20;\n    }\n\n    .nav-brand {\n      color: #ffffff;\n      font-weight: 800;\n      font-size: 1.35rem;\n      letter-spacing: 1px;\n      display: flex;\n      align-items: center;\n      gap: 10px;\n      text-decoration: none;\n    }\n\n    .nav-links {\n      display: flex;\n      gap: 8px;\n    }\n\n    .button-content {\n      color: #ffffff;\n      padding: 8px 18px;\n      font-size: 0.95rem;\n      font-weight: 500;\n      letter-spacing: 0.5px;\n      border-radius: 20px;\n      cursor: pointer;\n      transition: background-color 0.2s ease;\n      background: transparent;\n      border: none;\n    }\n\n    .button-content:hover {\n      background-color: rgba(255, 255, 255, 0.12);\n    }\n\n    .button-content.active {\n      background-color: rgba(255, 255, 255, 0.2);\n      font-weight: 600;\n    }\n\n    .body-background {\n      background-color: #f4f3ee;\n      width: 100%;\n      flex: 1;\n      display: flex;\n      flex-direction: column;\n      justify-content: center;\n      align-items: center;\n      padding: 40px 20px;\n      gap: 20px;\n    }\n\n    .brand-name {\n      color: #4a2e27;\n      font-weight: 800;\n      font-size: clamp(2.5rem, 5vw, 3.6rem);\n      letter-spacing: 1.5px;\n      text-align: center;\n      margin: 0;\n      line-height: 1.1;\n    }\n\n    .brand-tagline {\n      color: #48372f;\n      opacity: 0.8;\n      font-size: 1.05rem;\n      margin-top: 4px;\n      text-align: center;\n    }\n\n    .auth-card {\n      background-color: #ffffff;\n      border-radius: 24px;\n      width: 100%;\n      max-width: 900px;\n      box-shadow: 0 12px 32px rgba(74, 46, 39, 0.08);\n      overflow: hidden;\n      display: flex;\n      flex-direction: row;\n      border: 1px solid rgba(74, 46, 39, 0.06);\n    }\n\n    .auth-banner {\n      background: linear-gradient(135deg, #48372f 0%, #340d1a 100%);\n      color: #ffffff;\n      padding: 44px 36px;\n      width: 42%;\n      display: flex;\n      flex-direction: column;\n      justify-content: space-between;\n      position: relative;\n    }\n\n    .auth-banner::before {\n      content: '';\n      position: absolute;\n      top: -30%;\n      right: -30%;\n      width: 260px;\n      height: 260px;\n      background: rgba(165, 188, 214, 0.15);\n      border-radius: 50%;\n      pointer-events: none;\n    }\n\n    .auth-form-container {\n      padding: 40px clamp(20px, 5vw, 44px);\n      flex: 1;\n      display: flex;\n      flex-direction: column;\n    }\n\n    .tab-switcher {\n      display: flex;\n      background-color: #f4f3ee;\n      padding: 4px;\n      border-radius: 30px;\n      margin-bottom: 28px;\n    }\n\n    .tab-button {\n      flex: 1;\n      padding: 10px 16px;\n      border: none;\n      border-radius: 25px;\n      font-size: 0.95rem;\n      font-weight: 600;\n      color: #48372f;\n      background: transparent;\n      cursor: pointer;\n      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);\n    }\n\n    .tab-button.active {\n      background-color: #a5bcd6;\n      color: #340d1a;\n      box-shadow: 0 2px 8px rgba(52, 13, 26, 0.12);\n    }\n\n    .input-group {\n      display: flex;\n      flex-direction: column;\n      gap: 6px;\n      margin-bottom: 18px;\n      position: relative;\n    }\n\n    .input-label {\n      color: #4a2e27;\n      font-size: 0.88rem;\n      font-weight: 600;\n      letter-spacing: 0.3px;\n    }\n\n    .input-wrapper {\n      position: relative;\n      display: flex;\n      align-items: center;\n    }\n\n    .input-wrapper input {\n      width: 100%;\n      padding: 12px 16px;\n      padding-right: 42px;\n      border: 1.5px solid #e2ded4;\n      border-radius: 12px;\n      font-size: 0.95rem;\n      color: #340d1a;\n      background-color: #fcfbf8;\n      outline: none;\n      transition: all 0.2s ease;\n    }\n\n    .input-wrapper input:focus {\n      border-color: #a5bcd6;\n      background-color: #ffffff;\n      box-shadow: 0 0 0 4px rgba(165, 188, 214, 0.3);\n    }\n\n    .authentication-button {\n      background-color: #a5bcd6;\n      color: #340d1a;\n      font-size: 1rem;\n      font-weight: 700;\n      border: none;\n      border-radius: 25px;\n      width: 100%;\n      padding: 14px 20px;\n      margin-top: 8px;\n      cursor: pointer;\n      box-shadow: 0 4px 10px rgba(52, 13, 26, 0.08);\n      transition: all 0.25s ease;\n      display: flex;\n      justify-content: center;\n      align-items: center;\n      gap: 8px;\n    }\n\n    .authentication-button:hover {\n      background-color: #340d1a;\n      color: #ffffff;\n      transform: translateY(-2px);\n    }\n\n    .form-options {\n      display: flex;\n      justify-content: space-between;\n      align-items: center;\n      font-size: 0.85rem;\n      margin-bottom: 20px;\n      color: #48372f;\n    }\n\n    .remember-me {\n      display: flex;\n      align-items: center;\n      gap: 8px;\n      cursor: pointer;\n    }\n\n    .forgot-password {\n      color: #4a2e27;\n      font-weight: 600;\n      text-decoration: none;\n    }\n\n    .strength-meter {\n      height: 4px;\n      width: 100%;\n      background-color: #e2ded4;\n      border-radius: 2px;\n      margin-top: 6px;\n      overflow: hidden;\n    }\n\n    .strength-bar {\n      height: 100%;\n      width: 0%;\n      transition: width 0.3s ease, background-color 0.3s ease;\n    }\n\n    .toast {\n      position: fixed;\n      bottom: 24px;\n      right: 24px;\n      padding: 14px 24px;\n      border-radius: 16px;\n      background-color: #340d1a;\n      color: #ffffff;\n      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);\n      display: flex;\n      align-items: center;\n      gap: 12px;\n      font-size: 0.95rem;\n      transform: translateY(120%);\n      transition: transform 0.3s ease;\n      z-index: 1000;\n    }\n\n    .toast.show {\n      transform: translateY(0);\n    }\n\n    @media (max-width: 768px) {\n      .auth-card {\n        flex-direction: column;\n        max-width: 480px;\n      }\n\n      .auth-banner {\n        width: 100%;\n        padding: 28px 24px;\n      }\n    }\n  </style>\n</head>\n\n<body>\n  <header class=\"header-background\">\n    <a href=\"#\" class=\"nav-brand\">\n      <svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#a5bcd6\" stroke-width=\"2.5\"\n        stroke-linecap=\"round\" stroke-linejoin=\"round\">\n        <path d=\"M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2\"></path>\n        <path d=\"M9.6 4.6A2 2 0 1 1 11 8H2\"></path>\n        <path d=\"M12.6 19.4A2 2 0 1 0 14 16H2\"></path>\n      </svg>\n      AeroSense\n    </a>\n    <nav class=\"nav-links\">\n      <button class=\"button-content active\" onclick=\"switchTab('login')\">Home</button>\n      <button class=\"button-content\" onclick=\"showToast('AeroSense Telemetry Platform v2.4')\">About</button>\n    </nav>\n  </header>\n\n  <main class=\"body-background\">\n    <div class=\"text-center mb-2\">\n      <h1 class=\"brand-name\">AeroSense</h1>\n      <p class=\"brand-tagline\">Smart Air-Conditioner Control</p>\n    </div>\n\n    <div class=\"auth-card\">\n      <div class=\"auth-banner\">\n        <div>\n          <div class=\"inline-block p-3 bg-white/10 rounded-2xl mb-4\">\n            <svg class=\"w-8 h-8 text-[#a5bcd6]\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\" stroke-width=\"2\">\n              <path stroke-linecap=\"round\" stroke-linejoin=\"round\"\n                d=\"M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z\"></path>\n            </svg>\n          </div>\n          <h2 class=\"text-2xl font-bold mb-2\">Smart Air-Conditioner for your own home</h2>\n          <p class=\"text-sm opacity-80 leading-relaxed\">\n            Monitor the temperature in real-time, even when you far away.\n          </p>\n        </div>\n        <div class=\"mt-8 pt-6 border-t border-white/10 text-xs opacity-70\">\n          &copy; 2026 AeroSense Systems Inc.\n        </div>\n      </div>\n\n      <div class=\"auth-form-container\">\n        <div class=\"tab-switcher\">\n          <button type=\"button\" class=\"tab-button active\" id=\"tab-login\" onclick=\"switchTab('login')\">Log In</button>\n          <button type=\"button\" class=\"tab-button\" id=\"tab-signup\" onclick=\"switchTab('signup')\">Create Account</button>\n        </div>\n\n        <!-- LOGIN FORM -->\n        <form id=\"login-form\" onsubmit=\"handleLogin(event)\" class=\"block\">\n          <div class=\"input-group\">\n            <label class=\"input-label\">Username or Email</label>\n            <div class=\"input-wrapper\">\n              <input type=\"text\" id=\"login-identifier\" required placeholder=\"user@aerosense.com\">\n            </div>\n          </div>\n          <div class=\"input-group\">\n            <label class=\"input-label\">Password</label>\n            <div class=\"input-wrapper\">\n              <input type=\"password\" id=\"login-password\" required placeholder=\"••••••••••••\">\n            </div>\n          </div>\n          <div class=\"form-options\">\n            <label class=\"remember-me\"><input type=\"checkbox\" id=\"remember-me\"> Remember me</label>\n            <a href=\"#\" class=\"forgot-password\" onclick=\"showToast('Password reset link sent!')\">Forgot password?</a>\n          </div>\n          <button type=\"submit\" class=\"authentication-button\">Log In</button>\n        </form>\n\n        <!-- SIGNUP FORM -->\n        <form id=\"signup-form\" onsubmit=\"handleSignup(event)\" class=\"hidden\">\n          <div class=\"input-group\">\n            <label class=\"input-label\">Username</label>\n            <div class=\"input-wrapper\">\n              <input type=\"text\" id=\"signup-username\" required placeholder=\"alex_sky\">\n            </div>\n          </div>\n          <div class=\"input-group\">\n            <label class=\"input-label\">Email Address</label>\n            <div class=\"input-wrapper\">\n              <input type=\"email\" id=\"signup-email\" required placeholder=\"alex@example.com\">\n            </div>\n          </div>\n          <div class=\"input-group\">\n            <label class=\"input-label\">Password</label>\n            <div class=\"input-wrapper\">\n              <input type=\"password\" id=\"signup-password\" required oninput=\"checkPasswordStrength(this.value)\">\n            </div>\n            <div class=\"strength-meter\">\n              <div class=\"strength-bar\" id=\"strength-bar\"></div>\n            </div>\n          </div>\n          <div class=\"form-options\">\n            <label class=\"remember-me\"><input type=\"checkbox\" required> Accept Terms</label>\n          </div>\n          <button type=\"submit\" class=\"authentication-button\">Create Account</button>\n        </form>\n      </div>\n    </div>\n  </main>\n\n  <div id=\"toast\" class=\"toast\"><span id=\"toast-message\"></span></div>\n\n  <script>\n    function switchTab(tab) {\n      document.getElementById('login-form').classList.toggle('hidden', tab !== 'login');\n      document.getElementById('signup-form').classList.toggle('hidden', tab !== 'signup');\n      document.getElementById('tab-login').classList.toggle('active', tab === 'login');\n      document.getElementById('tab-signup').classList.toggle('active', tab === 'signup');\n    }\n\n    function checkPasswordStrength(password) {\n      const bar = document.getElementById('strength-bar');\n      let score = password ? (password.length >= 6 ? 25 : 0) + (password.length >= 10 ? 25 : 0) + (/[0-9]/.test(password) ? 25 : 0) + (/[^A-Za-z0-9]/.test(password) ? 25 : 0) : 0;\n      bar.style.width = score + '%';\n      bar.style.backgroundColor = score <= 25 ? '#e53e3e' : score <= 75 ? '#dd6b20' : '#38a169';\n    }\n\n    let toastTimeout;\n    function showToast(msg) {\n      const toast = document.getElementById('toast');\n      document.getElementById('toast-message').textContent = msg;\n      toast.classList.add('show');\n      clearTimeout(toastTimeout);\n      toastTimeout = setTimeout(() => toast.classList.remove('show'), 3500);\n    }\n\n    async function handleLogin(e) {\n    e.preventDefault();\n    const payload = {\n    identifier: document.getElementById('login-identifier').value,\n    password: document.getElementById('login-password').value,\n    remember: document.getElementById('remember-me').checked\n    };\n    \n    try {\n    const res = await fetch('/api/login', {\n    method: 'POST',\n    headers: { 'Content-Type': 'application/json' },\n    body: JSON.stringify(payload)\n    });\n    const data = await res.json();\n    \n    showToast(data.message);\n    \n    if (data.status === 'success') {\n    // Lưu token vào localStorage để dùng cho các request API điều khiển điều hòa sau này\n    localStorage.setItem('aerosense_token', data.token);\n    localStorage.setItem('aerosense_user', JSON.stringify(data.user));\n    \n    // Chuyển hướng sang trang Dashboard sau 1.5 giây\n    setTimeout(() => {\n    window.location.href = '/mainmenu';\n    }, 1500);\n    }\n    } catch (err) {\n    showToast('Error: ' + err.message);\n    }\n    }\n    \n    async function handleSignup(e) {\n    e.preventDefault();\n    const payload = {\n    username: document.getElementById('signup-username').value,\n    email: document.getElementById('signup-email').value,\n    password: document.getElementById('signup-password').value\n    };\n    \n    try {\n    const res = await fetch('/api/signup', {\n    method: 'POST',\n    headers: { 'Content-Type': 'application/json' },\n    body: JSON.stringify(payload)\n    });\n    const data = await res.json();\n    \n    showToast(data.message);\n    \n    if (data.status === 'success') {\n    setTimeout(() => switchTab('login'), 1500);\n    }\n    } catch (err) {\n    showToast('Error: ' + err.message);\n    }\n    }\n  </script>\n</body>\n\n</html>",
+        "output": "str",
+        "x": 710,
+        "y": 140,
+        "wires": [
+            [
+                "43b1fe926df6981a"
+            ]
+        ]
+    },
+    {
+        "id": "43b1fe926df6981a",
+        "type": "http response",
+        "z": "df8205a60582f610",
+        "name": "Render Page",
+        "statusCode": "200",
+        "headers": {
+            "Content-Type": "text/html"
+        },
+        "x": 950,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "cbef1e60ecefa91a",
+        "type": "http in",
+        "z": "df8205a60582f610",
+        "name": "POST /api/login",
+        "url": "/api/login",
+        "method": "post",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 460,
+        "y": 220,
+        "wires": [
+            [
+                "2fbb93be64702109"
+            ]
+        ]
+    },
+    {
+        "id": "2fbb93be64702109",
+        "type": "function",
+        "z": "df8205a60582f610",
+        "name": "Xử lý Login",
+        "func": "const SUPABASE_URL = \"https://zyjumoyvrjykqzhnkmsn.supabase.co\";\nconst SUPABASE_ANON_KEY = \"sb_publishable_qziZvAbJhcbZp4Hyb89h1w_nzHEbGcF\";\n\nmsg.url = `${SUPABASE_URL}/auth/v1/token?grant_type=password`;\nmsg.headers = {\n    \"apikey\": SUPABASE_ANON_KEY,\n    \"Content-Type\": \"application/json\"\n};\n\nmsg.payload = {\n    email: msg.payload.identifier, // Supabase đăng nhập mặc định bằng Email\n    password: msg.payload.password\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 750,
+        "y": 220,
+        "wires": [
+            [
+                "d9c35cc980286995"
+            ]
+        ]
+    },
+    {
+        "id": "553e976132241fcb",
+        "type": "http in",
+        "z": "df8205a60582f610",
+        "name": "POST /api/signup",
+        "url": "/api/signup",
+        "method": "post",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 470,
+        "y": 300,
+        "wires": [
+            [
+                "b2b498b0cdf68c68"
+            ]
+        ]
+    },
+    {
+        "id": "b2b498b0cdf68c68",
+        "type": "function",
+        "z": "df8205a60582f610",
+        "name": "Xử lý Signup",
+        "func": "const SUPABASE_URL = \"https://zyjumoyvrjykqzhnkmsn.supabase.co\";\nconst SUPABASE_ANON_KEY = \"sb_publishable_qziZvAbJhcbZp4Hyb89h1w_nzHEbGcF\";\n\nmsg.url = `${SUPABASE_URL}/auth/v1/signup`;\nmsg.headers = {\n    \"apikey\": SUPABASE_ANON_KEY,\n    \"Content-Type\": \"application/json\"\n};\n\n// Dữ liệu từ form gửi lên\nmsg.payload = {\n    email: msg.payload.email,\n    password: msg.payload.password,\n    data: {\n        username: msg.payload.username // Lưu thông tin bổ sung vào user_metadata\n    }\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 750,
+        "y": 300,
+        "wires": [
+            [
+                "ee23ab74baca5854"
+            ]
+        ]
+    },
+    {
+        "id": "9bcc8fcf01d3cd2f",
+        "type": "http response",
+        "z": "df8205a60582f610",
+        "name": "Return JSON Response",
+        "statusCode": "200",
+        "headers": {
+            "Content-Type": "application/json"
+        },
+        "x": 1590,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "ee23ab74baca5854",
+        "type": "http request",
+        "z": "df8205a60582f610",
+        "name": "",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 950,
+        "y": 300,
+        "wires": [
+            [
+                "7782b18bf4393e8e"
+            ]
+        ]
+    },
+    {
+        "id": "7782b18bf4393e8e",
+        "type": "function",
+        "z": "df8205a60582f610",
+        "name": "Xử lý signup (sau khi đã gửi thông tin)",
+        "func": "if (msg.statusCode === 200 || msg.statusCode === 201) {\n    msg.payload = {\n        status: 'success',\n        message: 'Đăng ký tài khoản thành công!'\n    };\n    msg.statusCode = 200;\n} else {\n    msg.payload = {\n        status: 'error',\n        message: msg.payload.msg || msg.payload.error_description || 'Đăng ký thất bại'\n    };\n    msg.statusCode = 400;\n}\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1230,
+        "y": 300,
+        "wires": [
+            [
+                "9bcc8fcf01d3cd2f"
+            ]
+        ]
+    },
+    {
+        "id": "d9c35cc980286995",
+        "type": "http request",
+        "z": "df8205a60582f610",
+        "name": "",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 950,
+        "y": 220,
+        "wires": [
+            [
+                "6472e771c8bacee6"
+            ]
+        ]
+    },
+    {
+        "id": "6472e771c8bacee6",
+        "type": "function",
+        "z": "df8205a60582f610",
+        "name": "Xử lý login (sau khi đã gửi thông tin)",
+        "func": "if (msg.statusCode === 200) {\n    msg.payload = {\n        status: 'success',\n        message: 'Successfully signed in!',\n        token: msg.payload.access_token,\n        user: msg.payload.user\n    };\n    msg.statusCode = 200;\n} else {\n    msg.payload = {\n        status: 'error',\n        message: 'Incorrect email or password'\n    };\n    msg.statusCode = 401;\n}\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1230,
+        "y": 220,
+        "wires": [
+            [
+                "9bcc8fcf01d3cd2f"
+            ]
+        ]
+    },
+    {
+        "id": "c541773f177985c2",
+        "type": "template",
+        "z": "24038d46fa73eba6",
+        "name": "Render Full HTML Page",
+        "field": "payload",
+        "fieldType": "msg",
+        "format": "html",
+        "syntax": "mustache",
+        "template": "<!DOCTYPE html>\n<html lang=\"en\">\n\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>AeroSense - Smart Environment & Climate Dashboard</title>\n\n  <!-- Tailwind CSS CDN -->\n  <script src=\"https://cdn.tailwindcss.com\"></script>\n\n  <!-- Chart.js CDN -->\n  <script src=\"https://cdn.jsdelivr.net/npm/chart.js\"></script>\n\n  <style>\n    /* System Typography & Theme Reset */\n    * {\n      box-sizing: border-box;\n      font-family: system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif;\n    }\n\n    body {\n      background-color: #f4f3ee;\n      color: #340d1a;\n      margin: 0;\n      padding: 0;\n      min-height: 100vh;\n      display: flex;\n      flex-direction: column;\n    }\n\n    /* AeroSense Navigation Bar */\n    .header-background {\n      background-color: #48372f;\n      width: 100%;\n      display: flex;\n      justify-content: space-between;\n      align-items: center;\n      padding: 12px 28px;\n      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);\n      position: sticky;\n      top: 0;\n      z-index: 50;\n    }\n\n    .brand-title {\n      color: #ffffff;\n      font-weight: 800;\n      font-size: 1.4rem;\n      letter-spacing: 1.5px;\n      display: flex;\n      align-items: center;\n      gap: 10px;\n    }\n\n    /* Core Buttons */\n    .authentication-button,\n    .btn-aero {\n      background-color: #a5bcd6;\n      color: #340d1a;\n      font-size: 0.92rem;\n      font-weight: 700;\n      letter-spacing: 0.4px;\n      border: none;\n      border-radius: 25px;\n      text-align: center;\n      padding: 10px 20px;\n      cursor: pointer;\n      box-shadow: 0 4px 10px rgba(52, 13, 26, 0.08);\n      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);\n      display: inline-flex;\n      align-items: center;\n      justify-content: center;\n      gap: 8px;\n    }\n\n    .authentication-button:hover,\n    .btn-aero:hover {\n      background-color: #340d1a;\n      color: #ffffff;\n      box-shadow: 0 6px 16px rgba(52, 13, 26, 0.25);\n      transform: translateY(-2px);\n    }\n\n    .authentication-button:active,\n    .btn-aero:active {\n      transform: translateY(0) scale(0.97);\n      box-shadow: 0 2px 6px rgba(52, 13, 26, 0.15);\n    }\n\n    .btn-secondary {\n      background-color: #e2ded4;\n      color: #4a2e27;\n      font-weight: 600;\n      border-radius: 25px;\n      padding: 8px 16px;\n      font-size: 0.88rem;\n      transition: all 0.2s;\n    }\n\n    .btn-secondary:hover {\n      background-color: #48372f;\n      color: #ffffff;\n    }\n\n    /* Dashboard Card Styling */\n    .dashboard-card {\n      background-color: #ffffff;\n      border-radius: 20px;\n      border: 1px solid rgba(74, 46, 39, 0.08);\n      box-shadow: 0 8px 24px rgba(74, 46, 39, 0.05);\n      padding: 22px;\n      transition: transform 0.2s ease, box-shadow 0.2s ease;\n    }\n\n    .dashboard-card:hover {\n      box-shadow: 0 12px 28px rgba(74, 46, 39, 0.09);\n    }\n\n    /* IR Signal Beam Animation */\n    @keyframes irPulse {\n      0% {\n        opacity: 0;\n        transform: scale(0.8);\n      }\n\n      50% {\n        opacity: 0.8;\n        transform: scale(1.1);\n      }\n\n      100% {\n        opacity: 0;\n        transform: scale(1.3);\n      }\n    }\n\n    .ir-beam {\n      animation: irPulse 0.6s ease-out;\n    }\n\n    /* Notification Toast */\n    .toast {\n      position: fixed;\n      bottom: 24px;\n      right: 24px;\n      padding: 14px 22px;\n      border-radius: 16px;\n      background-color: #340d1a;\n      color: #ffffff;\n      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);\n      display: flex;\n      align-items: center;\n      gap: 12px;\n      font-size: 0.92rem;\n      transform: translateY(150%);\n      transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);\n      z-index: 100;\n    }\n\n    .toast.show {\n      transform: translateY(0);\n    }\n  </style>\n</head>\n\n<body>\n\n  <!-- ==================== HEADER NAVBAR ==================== -->\n  <header class=\"header-background\">\n    <div class=\"brand-title\">\n      <svg width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#a5bcd6\" stroke-width=\"2.5\"\n        stroke-linecap=\"round\" stroke-linejoin=\"round\">\n        <path d=\"M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2\"></path>\n        <path d=\"M9.6 4.6A2 2 0 1 1 11 8H2\"></path>\n        <path d=\"M12.6 19.4A2 2 0 1 0 14 16H2\"></path>\n      </svg>\n      AeroSense Dashboard\n    </div>\n\n    <div class=\"flex items-center gap-4\">\n      <!-- User Profile Badge (Function 8) -->\n      <div class=\"flex items-center gap-2\">\n        <div\n          class=\"w-8 h-8 rounded-full bg-[#a5bcd6] text-[#340d1a] font-bold flex items-center justify-center text-sm shadow-sm\">\n          AS\n        </div>\n      </div>\n    </div>\n  </header>\n\n\n  <!-- ==================== MAIN DASHBOARD BODY ==================== -->\n  <main class=\"flex-1 p-4 md:p-8 max-w-7xl mx-auto w-full space-y-6\">\n\n    <!-- ==================== SECTION 1: LIVE SENSOR DATA & ΔT (Function 1) ==================== -->\n    <div class=\"grid grid-cols-1 lg:grid-cols-3 gap-6\">\n\n      <!-- Indoor Sensor Card (DHT11) -->\n      <div class=\"dashboard-card relative overflow-hidden border-l-4 border-l-[#a5bcd6]\">\n        <div class=\"flex justify-between items-start mb-4\">\n          <div>\n            <span class=\"text-xs font-bold text-gray-500 uppercase tracking-wide\">Indoor Sensor (DHT11)</span>\n            <h3 class=\"text-xl font-bold text-[#4a2e27]\">Living Room Climate</h3>\n          </div>\n          <span class=\"p-2.5 bg-blue-50 text-blue-600 rounded-xl\">\n            <svg class=\"w-6 h-6\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6\"/></svg>\n          </span>\n        </div>\n\n        <div class=\"grid grid-cols-2 gap-4 mt-2\">\n          <div>\n            <div class=\"text-xs text-gray-500\">Indoor Temp</div>\n            <div class=\"text-3xl font-extrabold text-[#340d1a]\"><span id=\"temp-in\">--</span>°C</div>\n          </div>\n          <div>\n            <div class=\"text-xs text-gray-500\">Indoor Humidity</div>\n            <div class=\"text-3xl font-extrabold text-[#340d1a]\"><span id=\"hum-in\">--</span>%</div>\n          </div>\n        </div>\n        <div class=\"mt-4 pt-3 border-t border-gray-100 text-xs text-gray-500 flex justify-between\">\n          <span>Protocol: MQTT / ESP32</span>\n          <span id=\"live-in\" class=\"font-semibold text-gray-400\">Waiting for ESP32</span>\n        </div>\n      </div>\n\n      <!-- Outdoor Sensor Card (DS18B20 Waterproof) -->\n      <div class=\"dashboard-card relative overflow-hidden border-l-4 border-l-[#48372f]\">\n        <div class=\"flex justify-between items-start mb-4\">\n          <div>\n            <span class=\"text-xs font-bold text-gray-500 uppercase tracking-wide\">Outdoor Sensor (DS18B20 Waterproof)</span>\n            <h3 class=\"text-xl font-bold text-[#4a2e27]\">External Environment</h3>\n          </div>\n          <span class=\"p-2.5 bg-amber-50 text-amber-700 rounded-xl\">\n            <svg class=\"w-6 h-6\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z\"/></svg>\n          </span>\n        </div>\n\n        <div class=\"grid grid-cols-2 gap-4 mt-2\">\n          <div>\n            <div class=\"text-xs text-gray-500\">Outdoor Temp</div>\n            <div class=\"text-3xl font-extrabold text-[#340d1a]\"><span id=\"temp-out\">--</span>°C</div>\n          </div>\n          <div>\n            <div class=\"text-xs text-gray-500\">Outdoor Humidity</div>\n            <div class=\"text-3xl font-extrabold text-[#340d1a]\"><span id=\"hum-out\">N/A</span></div>\n          </div>\n        </div>\n        <div class=\"mt-4 pt-3 border-t border-gray-100 text-xs text-gray-500 flex justify-between\">\n          <span>Waterproof probe (temperature only)</span>\n          <span id=\"live-out\" class=\"font-semibold text-gray-400\">Waiting for ESP32</span>\n        </div>\n      </div>\n\n      <!-- Smart Temperature Difference Card (Delta T) -->\n      <div class=\"dashboard-card bg-gradient-to-br from-white to-[#f4f3ee] border-l-4 border-l-[#340d1a]\">\n        <div class=\"flex justify-between items-start mb-3\">\n          <div>\n            <span class=\"text-xs font-bold text-[#48372f] uppercase tracking-wide\">Climate Delta (ΔT)</span>\n            <h3 class=\"text-xl font-bold text-[#4a2e27]\">Temp Difference</h3>\n          </div>\n          <span class=\"p-2.5 bg-purple-100 text-[#340d1a] rounded-xl font-bold\">\n            ΔT\n          </span>\n        </div>\n\n        <div class=\"flex items-baseline gap-2 my-2\">\n          <div class=\"text-4xl font-black text-[#340d1a]\"><span id=\"delta-t\">--</span>°C</div>\n          <span class=\"text-xs text-amber-700 font-semibold bg-amber-100 px-2 py-0.5 rounded-full\" id=\"delta-status\">Waiting for data</span>\n        </div>\n\n        <p class=\"text-xs text-gray-600 mt-2 leading-relaxed\" id=\"delta-recommendation\">Waiting for live readings from the ESP32.</p>\n\n        <div class=\"mt-4 pt-3 border-t border-gray-200/60 flex items-center justify-between text-xs\">\n          <span class=\"text-[#48372f] font-medium\">Auto-Adjust Status</span>\n          <span class=\"font-bold text-emerald-600\" id=\"auto-adjust-badge\">Enabled</span>\n        </div>\n      </div>\n    </div>\n\n\n    <!-- ==================== SECTION 2: IR TRANSMITTER REMOTE CONTROL (Function 2) & CHART (Function 6) ==================== -->\n    <div class=\"grid grid-cols-1 lg:grid-cols-12 gap-6\">\n\n      <!-- IR Remote Control Transmitter Panel (Function 2) -->\n      <div class=\"lg:col-span-5 dashboard-card flex flex-col justify-between relative\">\n        <!-- Visual IR Transmit Beam Overlay Indicator -->\n        <div id=\"ir-beam-indicator\"\n          class=\"hidden absolute top-4 right-4 bg-red-500 text-white text-[10px] font-bold px-2 py-1 rounded-full animate-ping\">\n          IR TRANSMITTING\n        </div>\n\n        <div>\n          <div class=\"flex justify-between items-center mb-4\">\n            <div>\n              <h3 class=\"text-lg font-bold text-[#4a2e27]\">IR Remote AC Controller</h3>\n              <p class=\"text-xs text-gray-500\">Website &rarr; MQTT &rarr; ESP32 &rarr; IR Transmitter</p>\n            </div>\n            <!-- AC Power Toggle -->\n            <button id=\"ac-power-btn\" onclick=\"toggleAcPower()\" class=\"btn-aero\" style=\"border-radius: 50%; width: 44px; height: 44px; padding: 0;\">\n              <svg class=\"w-5 h-5\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\" stroke-width=\"2.5\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M13 10V3L4 14h7v7l9-11h-7z\"/></svg>\n            </button>\n          </div>\n\n          <!-- AC Display Screen -->\n          <div class=\"bg-[#48372f] text-white p-4 rounded-2xl mb-5 flex justify-between items-center shadow-inner\">\n            <div>\n              <span class=\"text-xs text-gray-300 block uppercase\">Target AC Temperature</span>\n              <span class=\"text-3xl font-extrabold text-[#a5bcd6]\"><span id=\"ac-target-temp\">--</span>°C</span>\n              <span class=\"text-xs block text-gray-300 mt-0.5\" id=\"ac-mode-label\">Mode: COOL | Fan: AUTO</span>\n            </div>\n            <div class=\"text-right\">\n              <span id=\"ac-status-badge\" class=\"px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500 text-white\">\n                AC ON\n              </span>\n            </div>\n          </div>\n\n          <!-- Temp Adjustment Buttons -->\n          <div class=\"flex items-center justify-center gap-4 mb-5\">\n            <button onclick=\"changeAcTemp(-1)\" class=\"btn-secondary text-xl font-bold w-12 h-12 rounded-full flex items-center justify-center\">-</button>\n            <span class=\"text-sm font-semibold text-[#4a2e27]\">Set Temperature</span>\n            <button onclick=\"changeAcTemp(1)\" class=\"btn-secondary text-xl font-bold w-12 h-12 rounded-full flex items-center justify-center\">+</button>\n          </div>\n\n          <!-- Mode Selectors -->\n          <div class=\"mb-4\">\n            <label class=\"text-xs font-bold text-[#4a2e27] uppercase tracking-wider block mb-2\">Operating Mode</label>\n            <div class=\"grid grid-cols-5 gap-1.5\">\n              <button onclick=\"setAcMode('Auto')\" class=\"mode-btn btn-secondary text-xs px-2 py-1.5 text-center active\">Auto</button>\n              <button onclick=\"setAcMode('Cool')\" class=\"mode-btn btn-secondary text-xs px-2 py-1.5 text-center\">Cool</button>\n              <button onclick=\"setAcMode('Heat')\" class=\"mode-btn btn-secondary text-xs px-2 py-1.5 text-center\">Heat</button>\n              <button onclick=\"setAcMode('Fan')\" class=\"mode-btn btn-secondary text-xs px-2 py-1.5 text-center\">Fan</button>\n              <button onclick=\"setAcMode('Dry')\" class=\"mode-btn btn-secondary text-xs px-2 py-1.5 text-center\">Dry</button>\n            </div>\n          </div>\n\n          <!-- Auto ΔT Temperature Adjustment Toggle -->\n          <div class=\"flex items-center justify-between p-3 bg-[#f4f3ee] rounded-xl border border-gray-200\">\n            <div>\n              <div class=\"text-xs font-bold text-[#4a2e27]\">Auto ΔT Optimization</div>\n              <div class=\"text-[11px] text-gray-500\">Auto-adjust AC based on outdoor sensor</div>\n            </div>\n            <label class=\"relative inline-flex items-center cursor-pointer\">\n              <input type=\"checkbox\" id=\"auto-adjust-toggle\" checked onchange=\"toggleAutoAdjust(this.checked)\" class=\"sr-only peer\">\n              <div class=\"w-9 h-5 bg-gray-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#340d1a]\"></div>\n            </label>\n          </div>\n        </div>\n\n        <button onclick=\"sendIrSignal()\" class=\"authentication-button w-full mt-4\">\n          <svg class=\"w-4 h-4\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\" stroke-width=\"2\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M13 10V3L4 14h7v7l9-11h-7z\"/></svg>\n          Send IR Command Now\n        </button>\n      </div>\n\n      <!-- Realtime & Historical Interactive Chart (Function 6) -->\n      <div class=\"lg:col-span-7 dashboard-card flex flex-col justify-between\">\n        <div class=\"flex flex-col sm:flex-row sm:items-center justify-between mb-4 gap-2\">\n          <div>\n            <h3 class=\"text-lg font-bold text-[#4a2e27]\">Temperature & Humidity Trends</h3>\n            <p class=\"text-xs text-gray-500\">Live data synchronized from Supabase Cloud Database</p>\n          </div>\n          <!-- Timeframe selector -->\n          <div class=\"flex bg-[#f4f3ee] p-1 rounded-xl text-xs font-medium\">\n            <button onclick=\"updateChartTimeframe('24h')\" class=\"chart-tf-btn px-3 py-1 rounded-lg bg-[#a5bcd6] text-[#340d1a] font-bold\">24 Hours</button>\n            <button onclick=\"updateChartTimeframe('7d')\" class=\"chart-tf-btn px-3 py-1 rounded-lg text-gray-600\">7 Days</button>\n          </div>\n        </div>\n\n        <div class=\"relative flex-1 min-h-[280px]\">\n          <canvas id=\"climateChart\"></canvas>\n        </div>\n\n        <div class=\"flex justify-around pt-3 border-t border-gray-100 text-xs text-gray-500\">\n          <span class=\"flex items-center gap-1.5\"><span class=\"w-3 h-3 rounded-full bg-[#340d1a]\"></span> Indoor\n          Temp</span>\n          <span class=\"flex items-center gap-1.5\"><span class=\"w-3 h-3 rounded-full bg-[#a5bcd6]\"></span> Outdoor\n          Temp</span>\n          <span class=\"flex items-center gap-1.5\"><span class=\"w-3 h-3 rounded-full bg-amber-500\"></span>\n          Humidity</span>\n        </div>\n      </div>\n    </div>\n\n\n    <!-- ==================== SECTION 3: AI / DS PREDICTIVE ANALYTICS (Function 9) ==================== -->\n    <div class=\"dashboard-card border-l-4 border-l-[#a5bcd6]\">\n      <div class=\"flex flex-col sm:flex-row sm:items-center justify-between mb-4 gap-2\">\n        <div>\n          <span class=\"text-xs font-bold text-[#a5bcd6] bg-[#340d1a] px-2.5 py-0.5 rounded-full inline-block mb-1\">AI Data Science Engine</span>\n          <h3 class=\"text-xl font-bold text-[#4a2e27]\">3-Day Climate Forecast & Smart Recommendations</h3>\n        </div>\n        <div class=\"text-xs text-gray-500\">\n          Model: Timeseries Holt-Winters / LSTM Predictive Model\n        </div>\n      </div>\n\n      <!-- 3-Day Forecast Cards -->\n      <div class=\"grid grid-cols-1 md:grid-cols-3 gap-4 mb-4\">\n        <!-- Tomorrow -->\n        <div class=\"p-3.5 bg-[#f4f3ee] rounded-xl border border-gray-200 flex justify-between items-center\">\n          <div>\n            <div class=\"text-xs font-bold text-gray-500 uppercase\">Tomorrow</div>\n            <div class=\"text-lg font-bold text-[#340d1a]\">--<span class=\"text-xs font-normal text-gray-500\"></span></div>\n            <div class=\"text-xs text-gray-600\">Humidity --</div>\n          </div>\n          <div class=\"text-amber-600\">\n            <svg class=\"w-8 h-8\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n              <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"\n                d=\"M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z\" />\n            </svg>\n          </div>\n        </div>\n\n        <!-- Day +2 -->\n        <div class=\"p-3.5 bg-[#f4f3ee] rounded-xl border border-gray-200 flex justify-between items-center\">\n          <div>\n            <div class=\"text-xs font-bold text-gray-500 uppercase\">Day +2</div>\n            <div class=\"text-lg font-bold text-[#340d1a]\">--<span class=\"text-xs font-normal text-gray-500\"></span></div>\n            <div class=\"text-xs text-gray-600\">Humidity --</div>\n          </div>\n          <div class=\"text-blue-500\">\n            <svg class=\"w-8 h-8\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n              <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"\n                d=\"M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z\" />\n            </svg>\n          </div>\n        </div>\n\n        <!-- Day +3 -->\n        <div class=\"p-3.5 bg-[#f4f3ee] rounded-xl border border-gray-200 flex justify-between items-center\">\n          <div>\n            <div class=\"text-xs font-bold text-gray-500 uppercase\">Day +3</div>\n            <div class=\"text-lg font-bold text-[#340d1a]\">--<span class=\"text-xs font-normal text-gray-500\"></span></div>\n            <div class=\"text-xs text-gray-600\">Humidity --</div>\n          </div>\n          <div class=\"text-amber-500\">\n            <svg class=\"w-8 h-8\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\">\n              <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M13 10V3L4 14h7v7l9-11h-7z\" />\n            </svg>\n          </div>\n        </div>\n      </div>\n\n      <!-- AI Smart Recommendation Insight Box -->\n      <div class=\"p-4 bg-gradient-to-r from-[#48372f] to-[#340d1a] text-white rounded-xl flex items-start gap-3\">\n        <span class=\"p-2 bg-white/10 rounded-lg text-[#a5bcd6]\">\n          <svg class=\"w-6 h-6\" fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z\"/></svg>\n        </span>\n        <div class=\"text-xs leading-relaxed\">\n          <strong class=\"text-[#a5bcd6] block text-sm mb-0.5\">AI Climate Insight:</strong>\n          No forecast available yet. It will appear once the prediction service has enough stored history.\n        </div>\n      </div>\n    </div>\n\n\n    <!-- ==================== SECTION 4: NOTIFICATIONS (Function 7) & EMAIL ALERTS (Function 11) ==================== -->\n    <div class=\"grid grid-cols-1 lg:grid-cols-2 gap-6\">\n\n      <!-- Mobile Push Notification Feed (Function 7) -->\n      <div class=\"dashboard-card\">\n        <div class=\"flex justify-between items-center mb-4\">\n          <div>\n            <h3 class=\"text-lg font-bold text-[#4a2e27]\">Push Notifications</h3>\n            <p class=\"text-xs text-gray-500\">Mobile phone instant alerts & system notices</p>\n          </div>\n          <button onclick=\"triggerTestPushNotif()\" class=\"btn-secondary text-xs\">Test Mobile Push</button>\n        </div>\n\n        <!-- Push Logs List -->\n        <div id=\"push-log-container\" class=\"space-y-3 max-h-[220px] overflow-y-auto pr-1\">\n          <div class=\"p-3 bg-[#f4f3ee] rounded-xl flex items-start gap-3 text-xs border border-gray-200\">\n            <span class=\"p-1.5 bg-blue-100 text-blue-700 rounded-lg font-bold\">PUS</span>\n            <div class=\"flex-1\">\n              <div class=\"flex justify-between font-bold text-[#340d1a]\">\n                <span>Temperature Delta Alert</span>\n                <span class=\"text-gray-400 font-normal\">10m ago</span>\n              </div>\n              <p class=\"text-gray-600 mt-0.5\">Outdoor temperature exceeded indoor by 5.9°C. Auto-cooling engaged.</p>\n            </div>\n          </div>\n\n          <div class=\"p-3 bg-[#f4f3ee] rounded-xl flex items-start gap-3 text-xs border border-gray-200\">\n            <span class=\"p-1.5 bg-purple-100 text-purple-700 rounded-lg font-bold\">AI</span>\n            <div class=\"flex-1\">\n              <div class=\"flex justify-between font-bold text-[#340d1a]\">\n                <span>AI Forecast Insight Ready</span>\n                <span class=\"text-gray-400 font-normal\">1h ago</span>\n              </div>\n              <p class=\"text-gray-600 mt-0.5\">3-Day predictive climate model generated successfully.</p>\n            </div>\n          </div>\n        </div>\n      </div>\n\n      <!-- Email Alert Configuration Panel (Function 11) -->\n      <div class=\"dashboard-card\">\n        <div class=\"flex justify-between items-center mb-3\">\n          <div>\n            <h3 class=\"text-lg font-bold text-[#4a2e27]\">Email Alert Rules</h3>\n            <p class=\"text-xs text-gray-500\">Backend auto email notification threshold settings</p>\n          </div>\n          <label class=\"relative inline-flex items-center cursor-pointer\">\n            <input type=\"checkbox\" id=\"email-alert-enable\" checked class=\"sr-only peer\">\n            <div class=\"w-9 h-5 bg-gray-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#340d1a]\"></div>\n          </label>\n        </div>\n\n        <form onsubmit=\"saveEmailSettings(event)\" class=\"space-y-3 text-xs\">\n          <div>\n            <label class=\"font-bold text-[#4a2e27] block mb-1\">Target Alert Email</label>\n            <input type=\"email\" id=\"alert-email\" value=\"admin@aerosense-home.com\" required class=\"w-full p-2 border border-gray-300 rounded-xl bg-[#f4f3ee] outline-none focus:border-[#a5bcd6]\">\n          </div>\n\n          <div class=\"grid grid-cols-2 gap-3\">\n            <div>\n              <label class=\"font-bold text-[#4a2e27] block mb-1\">High Temp Threshold (°C)</label>\n              <input type=\"number\" id=\"alert-temp-high\" value=\"36\" class=\"w-full p-2 border border-gray-300 rounded-xl bg-[#f4f3ee] outline-none focus:border-[#a5bcd6]\">\n            </div>\n            <div>\n              <label class=\"font-bold text-[#4a2e27] block mb-1\">High Humidity Threshold (%)</label>\n              <input type=\"number\" id=\"alert-hum-high\" value=\"85\" class=\"w-full p-2 border border-gray-300 rounded-xl bg-[#f4f3ee] outline-none focus:border-[#a5bcd6]\">\n            </div>\n          </div>\n\n          <div class=\"flex gap-2 pt-1\">\n            <button type=\"submit\" class=\"authentication-button flex-1 py-2\">\n              Save Alert Rules\n            </button>\n            <button type=\"button\" onclick=\"showToast('Simulated warning email sent to target user!')\" class=\"btn-secondary\">\n              Test Email\n            </button>\n          </div>\n        </form>\n      </div>\n\n    </div>\n\n  </main>\n\n  <!-- Footer -->\n  <footer class=\"bg-[#48372f] text-white/70 text-xs py-4 text-center mt-8\">\n    AeroSense Smart Environment System &copy; 2026. ESP32 + MQTT Telemetry Architecture.\n  </footer>\n\n  <!-- ==================== NOTIFICATION TOAST ==================== -->\n  <div id=\"toast\" class=\"toast\">\n    <svg width=\"20\" height=\"20\" fill=\"none\" stroke=\"#a5bcd6\" viewBox=\"0 0 24 24\" stroke-width=\"2.5\">\n      <path stroke-linecap=\"round\" stroke-linejoin=\"round\"\n        d=\"M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z\" />\n    </svg>\n    <span id=\"toast-message\">Notification message</span>\n  </div>\n\n\n  <!-- ==================== DASHBOARD JAVASCRIPT LOGIC ==================== -->\n  <script>\n    // State variables\n    \n    \n    let acPower = true;\n    let acTargetTemp = 24;\n    let acMode = 'Cool';\n    let autoAdjust = true;\n\n    let climateChart;\n\n    // Window Init\n    window.onload = function() {\n      initChart();\n    };\n\n    // IR Remote Control Functions (Function 2)\n    function toggleAcPower() {\n      acPower = !acPower;\n      const badge = document.getElementById('ac-status-badge');\n      const btn = document.getElementById('ac-power-btn');\n      \n      if (acPower) {\n        badge.textContent = \"AC ON\";\n        badge.className = \"px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500 text-white\";\n        showToast(\"IR Beam Transmitted: AC Power ON\");\n      } else {\n        badge.textContent = \"AC OFF\";\n        badge.className = \"px-2.5 py-1 rounded-full text-xs font-bold bg-gray-500 text-white\";\n        showToast(\"IR Beam Transmitted: AC Power OFF\");\n      }\n      triggerIrPulse();\n    }\n\n    function changeAcTemp(delta) {\n      if (!acPower) return;\n      acTargetTemp = Math.min(30, Math.max(16, acTargetTemp + delta));\n      document.getElementById('ac-target-temp').textContent = acTargetTemp;\n      showToast(`IR Beam: Target temp set to ${acTargetTemp}°C`);\n      triggerIrPulse();\n    }\n\n    function setAcMode(mode) {\n      acMode = mode;\n      document.getElementById('ac-mode-label').textContent = `Mode: ${mode.toUpperCase()} | Fan: AUTO`;\n      showToast(`IR Beam: Mode changed to ${mode}`);\n      triggerIrPulse();\n    }\n\n    function toggleAutoAdjust(enabled) {\n      autoAdjust = enabled;\n      document.getElementById('auto-adjust-badge').textContent = enabled ? \"Enabled\" : \"Disabled\";\n      document.getElementById('auto-adjust-badge').className = enabled ? \"font-bold text-emerald-600\" : \"font-bold text-gray-400\";\n      showToast(`Auto ΔT AC adjustment: ${enabled ? 'Activated' : 'Deactivated'}`);\n    }\n\n    function sendIrSignal() {\n      triggerIrPulse();\n      showToast(`IR Code sent to ESP32: POWER=${acPower ? 'ON':'OFF'}, TEMP=${acTargetTemp}°C, MODE=${acMode}`);\n    }\n\n    function triggerIrPulse() {\n      const beam = document.getElementById('ir-beam-indicator');\n      beam.classList.remove('hidden');\n      setTimeout(() => beam.classList.add('hidden'), 1000);\n    }\n\n    // Chart.js Setup (Function 6)\n    function initChart() {\n      const ctx = document.getElementById('climateChart').getContext('2d');\n      climateChart = new Chart(ctx, {\n        type: 'line',\n        data: {\n          labels: [],\n          datasets: [\n            {\n              label: 'Indoor Temp (°C)',\n              data: [],\n              borderColor: '#340d1a',\n              backgroundColor: 'rgba(52, 13, 26, 0.05)',\n              borderWidth: 2.5,\n              tension: 0.3,\n              fill: true\n            },\n            {\n              label: 'Outdoor Temp (°C)',\n              data: [],\n              borderColor: '#a5bcd6',\n              backgroundColor: 'rgba(165, 188, 214, 0.1)',\n              borderWidth: 2.5,\n              tension: 0.3,\n              fill: true\n            },\n            {\n              label: 'Humidity (%)',\n              data: [],\n              borderColor: '#f59e0b',\n              borderDash: [4, 4],\n              borderWidth: 1.8,\n              tension: 0.3,\n              yAxisID: 'y1'\n            }\n          ]\n        },\n        options: {\n          responsive: true,\n          maintainAspectRatio: false,\n          plugins: {\n            legend: { display: false }\n          },\n          scales: {\n            y: {\n              title: { display: true, text: 'Temperature (°C)' },\n              grid: { color: 'rgba(0,0,0,0.04)' }\n            },\n            y1: {\n              position: 'right',\n              title: { display: true, text: 'Humidity (%)' },\n              grid: { drawOnChartArea: false }\n            }\n          }\n        }\n      });\n    }\n\n    function updateChartTimeframe(tf) {\n      if (tf === '7d') {\n        climateChart.data.labels = [];\n        climateChart.data.datasets[0].data = [];\n        climateChart.data.datasets[1].data = [];\n      } else {\n        climateChart.data.labels = [];\n        climateChart.data.datasets[0].data = [];\n        climateChart.data.datasets[1].data = [];\n      }\n      climateChart.update();\n\n      document.querySelectorAll('.chart-tf-btn').forEach(b => {\n        b.className = \"chart-tf-btn px-3 py-1 rounded-lg text-gray-600\";\n      });\n      event.target.className = \"chart-tf-btn px-3 py-1 rounded-lg bg-[#a5bcd6] text-[#340d1a] font-bold\";\n    }\n\n    // Push Notification Simulation (Function 7)\n    function triggerTestPushNotif() {\n      const container = document.getElementById('push-log-container');\n      const item = document.createElement('div');\n      item.className = \"p-3 bg-amber-50 rounded-xl flex items-start gap-3 text-xs border border-amber-200 animate-pulse\";\n      item.innerHTML = `\n        <span class=\"p-1.5 bg-amber-200 text-amber-900 rounded-lg font-bold\">ALERT</span>\n        <div class=\"flex-1\">\n          <div class=\"flex justify-between font-bold text-[#340d1a]\">\n            <span>Manual Push Trigger</span>\n            <span class=\"text-gray-400 font-normal\">Just now</span>\n          </div>\n          <p class=\"text-gray-600 mt-0.5\">Test push notification dispatched to connected mobile device.</p>\n        </div>\n      `;\n      container.prepend(item);\n      showToast(\"Mobile Push Notification sent!\");\n    }\n\n    // Save Email Settings (Function 11)\n    function saveEmailSettings(e) {\n      e.preventDefault();\n      const email = document.getElementById('alert-email').value;\n      showToast(`Email alert configurations updated for ${email}`);\n    }\n\n    // Wi-Fi Modal Provisioning (Function 10)\n    function openWifiModal() {\n      document.getElementById('wifi-modal').classList.remove('hidden');\n    }\n\n    function closeWifiModal() {\n      document.getElementById('wifi-modal').classList.add('hidden');\n    }\n\n    function handleWifiProvision(e) {\n      e.preventDefault();\n      const ssid = document.getElementById('wifi-ssid').value;\n      closeWifiModal();\n      showToast(`ESP32 connected to Wi-Fi: ${ssid}. Web server synced!`);\n    }\n\n    // Toast System\n    let toastTimeout;\n    function showToast(msg) {\n      const toast = document.getElementById('toast');\n      document.getElementById('toast-message').textContent = msg;\n      toast.classList.add('show');\n      clearTimeout(toastTimeout);\n      toastTimeout = setTimeout(() => toast.classList.remove('show'), 3500);\n    }\n  </script>\n  <script>\n/* AeroSense - dashboard control module (du lieu that: ESP32 -> MQTT -> Node-RED -> Web)\n *  - Dieu khien may lanh: Web -> Backend -> MQTT -> ESP32 -> IR\n *  - Hien thi cam bien that tu ESP32\n *  - Chart tu Supabase\n *  - OneSignal web push\n */\n(function () {\n  'use strict';\n\n  var TOKEN_KEY = 'aerosense_token';\n  var USER_KEY = 'aerosense_user';\n  var cfg = { deviceId: '', onesignalAppId: '' };\n  var state = { ir: null, online: false, sensor: null };\n  var ac = { power: false, temp: 25, mode: 'cool', fan: 'auto', swing: false };   // trung mac dinh cua ESP\n  var sendTimer = null;\n  var chartRange = '24h';\n\n  function token() { try { return localStorage.getItem(TOKEN_KEY); } catch (e) { return null; } }\n  function goLogin() {\n    try { localStorage.removeItem(TOKEN_KEY); localStorage.removeItem(USER_KEY); } catch (e) {}\n    location.href = '/home';\n  }\n  function toast(msg) { if (typeof window.showToast === 'function') window.showToast(msg); else console.log(msg); }\n  function $(id) { return document.getElementById(id); }\n  function setText(id, v) { var e = $(id); if (e) e.textContent = v; }\n  function isNum(v) { return typeof v === 'number' && isFinite(v); }\n\n  if (!token()) { goLogin(); return; }\n\n  function api(path, opts) {\n    opts = opts || {};\n    var headers = { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token() };\n    return fetch(path, { method: opts.method || 'GET', headers: headers, body: opts.body })\n      .then(function (res) {\n        if (res.status === 401) { goLogin(); throw new Error('Session expired, please log in again'); }\n        return res.json().catch(function () { return {}; }).then(function (data) {\n          if (!res.ok) throw new Error(data.message || ('HTTP ' + res.status));\n          return data;\n        });\n      });\n  }\n\n  /* ---------------- 1. IR remote ---------------- */\n  function renderAc() {\n    setText('ac-target-temp', ac.temp);\n    setText('ac-mode-label', 'Mode: ' + ac.mode.toUpperCase() + ' | Fan: ' + ac.fan.toUpperCase());\n    var b = $('ac-status-badge');\n    if (b) {\n      b.textContent = ac.power ? 'AC ON' : 'AC OFF';\n      b.className = 'px-2.5 py-1 rounded-full text-xs font-bold ' + (ac.power ? 'bg-emerald-500' : 'bg-gray-500') + ' text-white';\n    }\n    var btns = document.querySelectorAll('.mode-btn');\n    for (var i = 0; i < btns.length; i++) {\n      var on = btns[i].textContent.trim().toLowerCase() === ac.mode;\n      btns[i].style.backgroundColor = on ? '#340d1a' : '';\n      btns[i].style.color = on ? '#ffffff' : '';\n    }\n  }\n\n  function sendIr() {\n    sendTimer = null;\n    if (typeof window.triggerIrPulse === 'function') window.triggerIrPulse();\n    return api('/api/ir/cmd', { method: 'POST', body: JSON.stringify(ac) })\n      .then(function () {\n        toast('IR command sent: ' + (ac.power ? 'ON' : 'OFF') + ', ' + ac.temp + '\\u00b0C, ' + ac.mode.toUpperCase());\n      })\n      .catch(function (e) { toast('Could not send IR command: ' + e.message); });\n  }\n  function queueSend(delay) {\n    if (sendTimer) clearTimeout(sendTimer);\n    sendTimer = setTimeout(sendIr, delay);\n  }\n\n  window.toggleAcPower = function () { ac.power = !ac.power; renderAc(); queueSend(0); };\n  window.changeAcTemp = function (d) {\n    if (!ac.power) return;\n    ac.temp = Math.min(30, Math.max(16, ac.temp + d));\n    renderAc(); queueSend(600);\n  };\n  window.setAcMode = function (m) { ac.mode = String(m).toLowerCase(); renderAc(); queueSend(300); };\n  window.sendIrSignal = function () { if (sendTimer) clearTimeout(sendTimer); sendIr(); };\n\n  /* ---------------- 2. Cam bien that + trang thai ESP ---------------- */\n  function renderSensors() {\n    var s = state.sensor;\n    var fresh = !!(s && isNum(s.ageSec) && s.ageSec < 20 && state.online);\n    setText('temp-in', s && isNum(s.temp_in) ? s.temp_in.toFixed(1) : '--');\n    setText('hum-in', s && isNum(s.hum_in) ? String(Math.round(s.hum_in)) : '--');\n    setText('temp-out', s && isNum(s.temp_out) ? s.temp_out.toFixed(1) : '--');\n    setText('hum-out', 'N/A');                       // DS18B20 chi do nhiet do\n\n    var liveTxt = fresh ? 'Live' : (s ? 'No recent data' : 'Waiting for ESP32');\n    ['live-in', 'live-out'].forEach(function (id) {\n      var e = $(id); if (!e) return;\n      e.textContent = liveTxt;\n      e.className = 'font-semibold ' + (fresh ? 'text-emerald-600' : 'text-gray-400');\n    });\n\n    var dEl = $('delta-t'), st = $('delta-status'), rec = $('delta-recommendation');\n    if (s && isNum(s.temp_in) && isNum(s.temp_out)) {\n      var delta = Math.round((s.temp_out - s.temp_in) * 10) / 10;\n      var sign = delta >= 0 ? '+' + delta : String(delta);\n      dEl.textContent = sign;\n      if (delta > 3) {\n        st.textContent = 'Warmer Outside';\n        st.className = 'text-xs text-amber-700 font-semibold bg-amber-100 px-2 py-0.5 rounded-full';\n        rec.textContent = 'Outdoor is ' + delta + '\\u00b0C warmer than indoor. Keep windows closed and maintain AC cooling.';\n      } else if (delta < -3) {\n        st.textContent = 'Cooler Outside';\n        st.className = 'text-xs text-blue-700 font-semibold bg-blue-100 px-2 py-0.5 rounded-full';\n        rec.textContent = 'Outdoor is ' + Math.abs(delta) + '\\u00b0C cooler than indoor. Consider opening windows.';\n      } else {\n        st.textContent = 'Balanced';\n        st.className = 'text-xs text-emerald-700 font-semibold bg-emerald-100 px-2 py-0.5 rounded-full';\n        rec.textContent = 'Indoor and outdoor temperatures are close (\\u0394T ' + sign + '\\u00b0C).';\n      }\n    } else {\n      dEl.textContent = '--';\n      st.textContent = 'Waiting for data';\n      st.className = 'text-xs text-gray-600 font-semibold bg-gray-100 px-2 py-0.5 rounded-full';\n      rec.textContent = 'Both indoor (DHT11) and outdoor (DS18B20) readings are needed to compute \\u0394T.';\n    }\n  }\n\n  function renderOnline() {\n    var pill = $('esp-pill');\n    if (!pill) return;\n    pill.textContent = 'ESP32: ' + (state.online ? 'online' : 'offline');\n    pill.className = 'text-xs font-bold px-2.5 py-1 rounded-full ' +\n      (state.online ? 'bg-emerald-500 text-white' : 'bg-gray-500 text-white');\n  }\n\n  function pollState() {\n    return fetch('/api/state').then(function (r) { return r.json(); }).then(function (s) {\n      state.ir = s.ir; state.online = !!s.online; state.sensor = s.sensor;\n      if (!sendTimer && state.ir) {\n        if (typeof state.ir.power === 'boolean') ac.power = state.ir.power;\n        if (isNum(state.ir.temp)) ac.temp = state.ir.temp;\n        if (state.ir.mode) ac.mode = String(state.ir.mode).toLowerCase();\n        if (state.ir.fan) ac.fan = String(state.ir.fan).toLowerCase();\n        if (typeof state.ir.swing === 'boolean') ac.swing = state.ir.swing;\n        renderAc();\n      }\n      renderOnline();\n      renderSensors();\n    }).catch(function () {});\n  }\n\n  /* ---------------- 3. Chart tu Supabase ---------------- */\n  function fmtLabel(iso, range) {\n    var d = new Date(iso);\n    var hm = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);\n    if (range === '24h') return hm;\n    return ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + ' ' + hm;\n  }\n\n  function loadHistory(range) {\n    chartRange = range;\n    var hours = range === '7d' ? 168 : 24;\n    var bucket = range === '7d' ? 60 : 10;\n    return api('/api/history?hours=' + hours + '&bucket=' + bucket).then(function (rows) {\n      if (typeof climateChart === 'undefined' || !climateChart) return;\n      if (!rows.length) toast('No sensor data stored on the cloud yet for this period');\n      climateChart.data.labels = rows.map(function (r) { return fmtLabel(r.bucket, range); });\n      climateChart.data.datasets[0].data = rows.map(function (r) { return r.temp_in; });\n      climateChart.data.datasets[1].data = rows.map(function (r) { return r.temp_out; });\n      climateChart.data.datasets[2].data = rows.map(function (r) { return r.hum_in; });\n      climateChart.data.datasets.forEach(function (ds) { ds.spanGaps = true; });\n      climateChart.update();\n    }).catch(function (e) { toast('Chart: ' + e.message); });\n  }\n\n  window.updateChartTimeframe = function (tf) {\n    var btns = document.querySelectorAll('.chart-tf-btn');\n    for (var i = 0; i < btns.length; i++) {\n      var on = (tf === '7d') === (i === 1);\n      btns[i].className = 'chart-tf-btn px-3 py-1 rounded-lg ' + (on ? 'bg-[#a5bcd6] text-[#340d1a] font-bold' : 'text-gray-600');\n    }\n    loadHistory(tf);\n  };\n\n  /* ---------------- 4. OneSignal web push ---------------- */\n  function setBell(granted) {\n    var b = $('push-bell'); if (!b) return;\n    b.textContent = granted ? '\\ud83d\\udd14 Push: on' : '\\ud83d\\udd15 Enable push';\n    b.className = 'text-xs font-bold px-2.5 py-1 rounded-full cursor-pointer ' +\n      (granted ? 'bg-[#a5bcd6] text-[#340d1a]' : 'bg-white/15 text-white');\n  }\n\n  function initPush() {\n    var bell = $('push-bell');\n    if (!cfg.onesignalAppId) {\n      if (bell) { bell.textContent = 'Push: not configured'; bell.style.opacity = '.6'; }\n      return;\n    }\n    window.OneSignalDeferred = window.OneSignalDeferred || [];\n    var s = document.createElement('script');\n    s.src = 'https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';\n    s.defer = true;\n    document.head.appendChild(s);\n\n    window.OneSignalDeferred.push(function (OneSignal) {\n      return OneSignal.init({\n        appId: cfg.onesignalAppId,\n        allowLocalhostAsSecureOrigin: true,\n        notifyButton: { enable: false }\n      }).then(function () {\n        try {\n          var u = JSON.parse(localStorage.getItem(USER_KEY) || 'null');\n          if (u && u.id) OneSignal.login(u.id);\n        } catch (e) {}\n        setBell(OneSignal.Notifications.permission);\n        OneSignal.Notifications.addEventListener('permissionChange', setBell);\n      });\n    });\n    if (bell) bell.addEventListener('click', function () {\n      window.OneSignalDeferred.push(function (OneSignal) {\n        return OneSignal.Notifications.requestPermission();\n      });\n    });\n  }\n\n  var origTestPush = window.triggerTestPushNotif;\n  window.triggerTestPushNotif = function () {\n    api('/api/push/test', { method: 'POST', body: '{}' })\n      .then(function (r) {\n        if (r && r.status === 'success' && typeof origTestPush === 'function') origTestPush();\n        if (r && r.message) toast(r.message);\n      })\n      .catch(function (e) { toast('Push failed: ' + e.message); });\n  };\n\n  /* ---------------- Khoi dong ---------------- */\n  function prepareUi() {\n    var box = document.querySelector('header .flex.items-center.gap-4');\n    if (box && !$('esp-pill')) {\n      var pill = document.createElement('span'); pill.id = 'esp-pill'; pill.textContent = 'ESP32: \\u2026';\n      pill.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-gray-500 text-white';\n      var bell = document.createElement('button'); bell.id = 'push-bell'; bell.type = 'button';\n      bell.textContent = '\\ud83d\\udd15 Enable push';\n      bell.className = 'text-xs font-bold px-2.5 py-1 rounded-full cursor-pointer bg-white/15 text-white';\n      box.insertBefore(bell, box.firstChild);\n      box.insertBefore(pill, box.firstChild);\n    }\n    try {\n      var u = JSON.parse(localStorage.getItem(USER_KEY) || 'null');\n      var name = u && u.user_metadata && u.user_metadata.username;\n      var av = document.querySelector('header .rounded-full.bg-\\\\[\\\\#a5bcd6\\\\]');\n      if (av && name) { av.textContent = name.slice(0, 2).toUpperCase(); av.title = name + ' (click to log out)'; av.style.cursor = 'pointer'; av.addEventListener('click', goLogin); }\n      var em = $('alert-email'); if (em && u && u.email) em.value = u.email;     // email that cua nguoi dung\n    } catch (e) {}\n    var log = $('push-log-container'); if (log) log.innerHTML = '';\n  }\n\n  function start() {\n    prepareUi();\n    fetch('/api/config').then(function (r) { return r.json(); }).then(function (c) {\n      cfg = c || cfg; initPush();\n    }).catch(function () { initPush(); });\n    pollState();\n    setInterval(pollState, 3000);\n    loadHistory('24h');\n    setInterval(function () { loadHistory(chartRange); }, 5 * 60 * 1000);\n  }\n\n  if (document.readyState === 'complete') start();\n  else window.addEventListener('load', start);\n})();\n\n  </script>\n</body>\n\n</html>",
+        "output": "str",
+        "x": 390,
+        "y": 220,
+        "wires": [
+            [
+                "fc2d93a9af3ac001"
+            ]
+        ]
+    },
+    {
+        "id": "f87850a9ee009f67",
+        "type": "http in",
+        "z": "24038d46fa73eba6",
+        "name": "GET /mainmenu",
+        "url": "/mainmenu",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 120,
+        "y": 220,
+        "wires": [
+            [
+                "c541773f177985c2"
+            ]
+        ]
+    },
+    {
+        "id": "fc2d93a9af3ac001",
+        "type": "http response",
+        "z": "24038d46fa73eba6",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 630,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "ae_json_res",
+        "type": "http response",
+        "z": "ae_tab",
+        "name": "JSON response",
+        "statusCode": "",
+        "headers": {
+            "Content-Type": "application/json"
+        },
+        "x": 1500,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "ae_js_res",
+        "type": "http response",
+        "z": "ae_tab",
+        "name": "JS response",
+        "statusCode": "",
+        "headers": {
+            "Content-Type": "application/javascript; charset=utf-8"
+        },
+        "x": 700,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "ae_osw_in",
+        "type": "http in",
+        "z": "ae_tab",
+        "name": "GET /OneSignalSDKWorker.js",
+        "url": "/OneSignalSDKWorker.js",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 190,
+        "y": 100,
+        "wires": [
+            [
+                "ae_osw_tpl"
+            ]
+        ]
+    },
+    {
+        "id": "ae_osw_tpl",
+        "type": "template",
+        "z": "ae_tab",
+        "name": "OneSignal service worker",
+        "field": "payload",
+        "fieldType": "msg",
+        "format": "javascript",
+        "syntax": "plain",
+        "template": "importScripts(\"https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js\");",
+        "output": "str",
+        "x": 430,
+        "y": 100,
+        "wires": [
+            [
+                "ae_js_res"
+            ]
+        ]
+    },
+    {
+        "id": "ae_cfg_in",
+        "type": "http in",
+        "z": "ae_tab",
+        "name": "GET /api/config",
+        "url": "/api/config",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 160,
+        "y": 160,
+        "wires": [
+            [
+                "ae_cfg_fn"
+            ]
+        ]
+    },
+    {
+        "id": "ae_cfg_fn",
+        "type": "function",
+        "z": "ae_tab",
+        "name": "Public config",
+        "func": "const appId = env.get('ONESIGNAL_APP_ID') || '';\nmsg.statusCode = 200;\nmsg.payload = { deviceId: env.get('DEVICE_ID'), onesignalAppId: appId.startsWith('PASTE') ? '' : appId };\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 430,
+        "y": 160,
+        "wires": [
+            [
+                "ae_json_res"
+            ]
+        ]
+    },
+    {
+        "id": "ae_state_in",
+        "type": "http in",
+        "z": "ae_tab",
+        "name": "GET /api/state",
+        "url": "/api/state",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 160,
+        "y": 220,
+        "wires": [
+            [
+                "ae_state_fn"
+            ]
+        ]
+    },
+    {
+        "id": "ae_state_fn",
+        "type": "function",
+        "z": "ae_tab",
+        "name": "Trạng thái + cảm biến thật",
+        "func": "const s = flow.get('sensor') || null;\nmsg.statusCode = 200;\nmsg.payload = {\n    ir: flow.get('irState') || null,\n    online: flow.get('espStatus') === 'online',\n    sensor: s ? Object.assign({}, s, { ageSec: Math.round((Date.now() - s.ts) / 1000) }) : null\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 430,
+        "y": 220,
+        "wires": [
+            [
+                "ae_json_res"
+            ]
+        ]
+    },
+    {
+        "id": "ae_ircmd_in",
+        "type": "http in",
+        "z": "ae_tab",
+        "name": "POST /api/ir/cmd",
+        "url": "/api/ir/cmd",
+        "method": "post",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 160,
+        "y": 320,
+        "wires": [
+            [
+                "ae_auth_prep"
+            ]
+        ]
+    },
+    {
+        "id": "ae_pushtest_in",
+        "type": "http in",
+        "z": "ae_tab",
+        "name": "POST /api/push/test",
+        "url": "/api/push/test",
+        "method": "post",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 160,
+        "y": 380,
+        "wires": [
+            [
+                "ae_auth_prep"
+            ]
+        ]
+    },
+    {
+        "id": "ae_auth_prep",
+        "type": "function",
+        "z": "ae_tab",
+        "name": "Lấy JWT",
+        "func": "const h = (msg.req.headers['authorization'] || '');\nif (!h.startsWith('Bearer ')) {\n    msg.headers = {};\n    msg.statusCode = 401;\n    msg.payload = { status: 'error', message: 'Missing token' };\n    return [null, msg];\n}\nmsg.body_in = msg.payload;\nmsg.url = env.get('SUPABASE_URL') + '/auth/v1/user';\nmsg.headers = { apikey: env.get('SUPABASE_ANON_KEY'), Authorization: h };\ndelete msg.payload;\nreturn [msg, null];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 370,
+        "y": 350,
+        "wires": [
+            [
+                "ae_http_auth"
+            ],
+            [
+                "ae_json_res"
+            ]
+        ]
+    },
+    {
+        "id": "ae_http_auth",
+        "type": "http request",
+        "z": "ae_tab",
+        "name": "Supabase: verify user",
+        "method": "GET",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 590,
+        "y": 350,
+        "wires": [
+            [
+                "ae_auth_route"
+            ]
+        ]
+    },
+    {
+        "id": "ae_auth_route",
+        "type": "function",
+        "z": "ae_tab",
+        "name": "Xác thực + định tuyến",
+        "func": "if (msg.statusCode !== 200 || !msg.payload || !msg.payload.id) {\n    msg.headers = {};\n    msg.statusCode = 401;\n    msg.payload = { status: 'error', message: 'Invalid or expired session' };\n    return [null, null, msg];\n}\nmsg.user = { id: msg.payload.id, email: msg.payload.email };\nmsg.payload = msg.body_in || {};\ndelete msg.body_in;\nmsg.headers = {};\nswitch (msg.req.path) {\n    case '/api/ir/cmd':    return [msg, null, null];\n    case '/api/push/test': return [null, msg, null];\n}\nmsg.statusCode = 404;\nmsg.payload = { status: 'error', message: 'Unknown route' };\nreturn [null, null, msg];",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 800,
+        "y": 350,
+        "wires": [
+            [
+                "ae_ir_handler"
+            ],
+            [
+                "ae_pushtest_handler"
+            ],
+            [
+                "ae_json_res"
+            ]
+        ]
+    },
+    {
+        "id": "ae_ir_handler",
+        "type": "function",
+        "z": "ae_tab",
+        "name": "IR: kiểm tra lệnh -> MQTT",
+        "func": "const c = msg.payload || {};\nconst modes = ['auto', 'cool', 'heat', 'fan', 'dry'];\nconst fans = ['auto', 'low', 'med', 'high', 'quiet'];\nconst mode = String(c.mode || 'cool').toLowerCase();\nconst fan = String(c.fan || 'auto').toLowerCase();\nlet temp = parseInt(c.temp, 10);\nif (isNaN(temp)) temp = 25;\nconst cmd = {\n    power: !!c.power,\n    temp: Math.max(16, Math.min(30, temp)),\n    mode: modes.includes(mode) ? mode : 'cool',\n    fan: fans.includes(fan) ? fan : 'auto',\n    swing: !!c.swing\n};\nnode.status({ fill: 'blue', shape: 'dot', text: JSON.stringify(cmd) });\nconst mqttMsg = { topic: 'aerosense/' + env.get('DEVICE_ID') + '/ir/cmd', payload: cmd, qos: 1, retain: false };\nmsg.statusCode = 200;\nmsg.payload = { status: 'success', message: 'IR command published', cmd: cmd };\nreturn [mqttMsg, msg];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1030,
+        "y": 320,
+        "wires": [
+            [
+                "ae_mqtt_out"
+            ],
+            [
+                "ae_json_res"
+            ]
+        ]
+    },
+    {
+        "id": "ae_mqtt_out",
+        "type": "mqtt out",
+        "z": "ae_tab",
+        "name": "MQTT out (ir/cmd)",
+        "topic": "",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "ae_broker",
+        "x": 1330,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "ae_pushtest_handler",
+        "type": "function",
+        "z": "ae_tab",
+        "name": "PUSH: test",
+        "func": "msg.push = { title: '🔔 AeroSense – Test notification',\n             message: 'Push notification from AeroSense works (sent by ' + (msg.user.email || 'user') + ').' };\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1040,
+        "y": 400,
+        "wires": [
+            [
+                "ae_push_build"
+            ]
+        ]
+    },
+    {
+        "id": "ae_mq_irstate",
+        "type": "mqtt in",
+        "z": "ae_tab",
+        "name": "aerosense/+/ir/state",
+        "topic": "aerosense/+/ir/state",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "ae_broker",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 170,
+        "y": 480,
+        "wires": [
+            [
+                "ae_irstate_fn"
+            ]
+        ]
+    },
+    {
+        "id": "ae_irstate_fn",
+        "type": "function",
+        "z": "ae_tab",
+        "name": "Cache ir/state",
+        "func": "if (msg.topic.split('/')[1] !== env.get('DEVICE_ID')) return null;\nif (typeof msg.payload === 'object') flow.set('irState', msg.payload);\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 420,
+        "y": 480,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "ae_mq_status",
+        "type": "mqtt in",
+        "z": "ae_tab",
+        "name": "aerosense/+/status",
+        "topic": "aerosense/+/status",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "ae_broker",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 160,
+        "y": 540,
+        "wires": [
+            [
+                "ae_status_fn"
+            ]
+        ]
+    },
+    {
+        "id": "ae_status_fn",
+        "type": "function",
+        "z": "ae_tab",
+        "name": "ESP online/offline -> push",
+        "func": "if (msg.topic.split('/')[1] !== env.get('DEVICE_ID')) return null;\nconst prev = flow.get('espStatus');\nconst cur = String(msg.payload);\nflow.set('espStatus', cur);\nif (prev === undefined || prev === cur) return null;\nmsg.push = (cur === 'offline')\n    ? { title: '⚠️ AeroSense device offline', message: 'The ESP32 lost its connection. Check power and WiFi.' }\n    : { title: '✅ AeroSense device back online', message: 'The ESP32 is connected again.' };\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 420,
+        "y": 540,
+        "wires": [
+            [
+                "ae_push_build"
+            ]
+        ]
+    },
+    {
+        "id": "ae_mq_sensor",
+        "type": "mqtt in",
+        "z": "ae_tab",
+        "name": "aerosense/+/sensor",
+        "topic": "aerosense/+/sensor",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "ae_broker",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 160,
+        "y": 620,
+        "wires": [
+            [
+                "ae_cloud_fn",
+                "ae_sensor_fn"
+            ]
+        ]
+    },
+    {
+        "id": "ae_cloud_fn",
+        "type": "function",
+        "z": "ae_tab",
+        "name": "Cache cảm biến + lưu Supabase",
+        "func": "if (msg.topic.split('/')[1] !== env.get('DEVICE_ID')) return null;\nconst d = msg.payload;\nif (typeof d !== 'object' || d === null) return null;\nconst now = Date.now();\nflow.set('sensor', Object.assign({}, d, { ts: now }));          // cho dashboard (du lieu that)\n\nconst every = parseFloat(env.get('SAVE_MIN'));\nif (!(every > 0)) return null;                                   // SAVE_MIN=0 -> tat luu cloud\nif (now - (flow.get('lastSaveTs') || 0) < every * 60000) return null;\nif (typeof d.temp_in !== 'number' && typeof d.temp_out !== 'number') return null;\nflow.set('lastSaveTs', now);\nconst row = { device_id: env.get('DEVICE_ID') };\n['temp_in', 'hum_in', 'temp_out'].forEach(k => { if (typeof d[k] === 'number') row[k] = d[k]; });\nmsg.url = env.get('SUPABASE_URL') + '/rest/v1/sensor_readings';\nmsg.headers = { apikey: env.get('SUPABASE_ANON_KEY'), 'Content-Type': 'application/json', Prefer: 'return=minimal' };\nmsg.payload = row;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 420,
+        "y": 600,
+        "wires": [
+            [
+                "ae_http_save"
+            ]
+        ]
+    },
+    {
+        "id": "ae_http_save",
+        "type": "http request",
+        "z": "ae_tab",
+        "name": "Supabase: insert",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 680,
+        "y": 600,
+        "wires": [
+            [
+                "ae_save_res"
+            ]
+        ]
+    },
+    {
+        "id": "ae_save_res",
+        "type": "function",
+        "z": "ae_tab",
+        "name": "Lưu cloud",
+        "func": "if (msg.statusCode === 201) {\n    node.status({ fill: 'green', shape: 'dot', text: 'saved ' + new Date().toLocaleTimeString() });\n} else {\n    node.warn('Supabase insert ' + msg.statusCode + ': ' + JSON.stringify(msg.payload));\n    node.status({ fill: 'red', shape: 'ring', text: 'error ' + msg.statusCode });\n}\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 890,
+        "y": 600,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "ae_sensor_fn",
+        "type": "function",
+        "z": "ae_tab",
+        "name": "Quy tắc push",
+        "func": "if (msg.topic.split('/')[1] !== env.get('DEVICE_ID')) return null;\nconst d = msg.payload;\nif (typeof d !== 'object' || d === null) return null;\nconst now = Date.now();\nconst thr = parseFloat(env.get('DELTA_ALERT')) || 5;\nconst cooldown = (parseFloat(env.get('ALERT_COOLDOWN_MIN')) || 30) * 60000;\nconst every = (parseFloat(env.get('SUMMARY_MIN')) || 60) * 60000;\nif (!flow.get('lastSummaryTs')) flow.set('lastSummaryTs', now);\n\nif (typeof d.delta === 'number' && Math.abs(d.delta) >= thr && now - (flow.get('lastAlertTs') || 0) > cooldown) {\n    flow.set('lastAlertTs', now);\n    flow.set('lastSummaryTs', now);\n    const warmer = d.delta > 0;\n    msg.push = {\n        title: warmer ? '🔥 Outdoor is hotter than indoor' : '❄️ Outdoor is cooler than indoor',\n        message: 'Indoor ' + d.temp_in + '°C / Outdoor ' + d.temp_out + '°C (ΔT ' + (warmer ? '+' : '') + d.delta + '°C). ' +\n                 (warmer ? 'Keep windows closed and the AC on.' : 'Consider opening windows for ventilation.')\n    };\n    return msg;\n}\nif (now - flow.get('lastSummaryTs') > every) {\n    flow.set('lastSummaryTs', now);\n    const f = (v, u) => (typeof v === 'number' ? v + u : '--');\n    msg.push = { title: '🌡️ AeroSense status',\n                 message: 'Indoor ' + f(d.temp_in, '°C') + ', ' + f(d.hum_in, '% RH') + ' | Outdoor ' + f(d.temp_out, '°C') };\n    return msg;\n}\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 370,
+        "y": 680,
+        "wires": [
+            [
+                "ae_push_build"
+            ]
+        ]
+    },
+    {
+        "id": "ae_push_link",
+        "type": "link in",
+        "z": "ae_tab",
+        "name": "PUSH: send (msg.push={title,message})",
+        "links": [],
+        "x": 600,
+        "y": 440,
+        "wires": [
+            [
+                "ae_push_build"
+            ]
+        ]
+    },
+    {
+        "id": "ae_push_build",
+        "type": "function",
+        "z": "ae_tab",
+        "name": "OneSignal: tạo request",
+        "func": "const appId = env.get('ONESIGNAL_APP_ID') || '';\nconst key = env.get('ONESIGNAL_API_KEY') || '';\nif (!appId || appId.startsWith('PASTE') || !key || key.startsWith('PASTE')) {\n    node.warn('OneSignal chưa cấu hình (ONESIGNAL_APP_ID / ONESIGNAL_API_KEY ở Tab properties)');\n    if (msg.res) {\n        msg.headers = {};\n        msg.statusCode = 503;\n        msg.payload = { status: 'error', message: 'OneSignal is not configured on the backend' };\n        return [null, msg];\n    }\n    return [null, null];\n}\nconst p = msg.push || { title: 'AeroSense', message: String(msg.payload || '') };\nmsg.url = 'https://api.onesignal.com/notifications';\nmsg.headers = { 'Content-Type': 'application/json; charset=utf-8', Authorization: 'Key ' + key };\nmsg.payload = {\n    app_id: appId,\n    target_channel: 'push',\n    included_segments: ['Subscribed Users'],\n    headings: { en: p.title },\n    contents: { en: p.message },\n    ttl: 3600\n};\nreturn [msg, null];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 830,
+        "y": 440,
+        "wires": [
+            [
+                "ae_http_push"
+            ],
+            [
+                "ae_json_res"
+            ]
+        ]
+    },
+    {
+        "id": "ae_http_push",
+        "type": "http request",
+        "z": "ae_tab",
+        "name": "OneSignal API",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 1060,
+        "y": 440,
+        "wires": [
+            [
+                "ae_push_res"
+            ]
+        ]
+    },
+    {
+        "id": "ae_push_res",
+        "type": "function",
+        "z": "ae_tab",
+        "name": "OneSignal: kết quả",
+        "func": "const ok = msg.statusCode >= 200 && msg.statusCode < 300 && msg.payload && msg.payload.id;\nif (ok) {\n    node.status({ fill: 'green', shape: 'dot', text: 'sent ' + new Date().toLocaleTimeString() });\n} else {\n    node.warn('OneSignal ' + msg.statusCode + ': ' + JSON.stringify(msg.payload));\n    node.status({ fill: 'red', shape: 'ring', text: 'error ' + msg.statusCode });\n}\nif (!msg.res) return null;\nconst body = msg.payload || {};\nmsg.headers = {};\nif (ok) {\n    msg.statusCode = 200;\n    msg.payload = { status: 'success', message: 'Push notification sent', id: body.id };\n} else if (msg.statusCode >= 200 && msg.statusCode < 300) {\n    msg.statusCode = 200;\n    msg.payload = { status: 'warning', message: 'No subscribed device yet. Click \"Enable push\" on the dashboard first.' };\n} else {\n    msg.statusCode = 502;\n    msg.payload = { status: 'error', message: 'OneSignal error: ' + JSON.stringify(body.errors || body) };\n}\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1280,
+        "y": 440,
+        "wires": [
+            [
+                "ae_json_res"
+            ]
+        ]
+    },
+    {
+        "id": "ae_hist_in",
+        "type": "http in",
+        "z": "ae_tab",
+        "name": "GET /api/history",
+        "url": "/api/history",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 160,
+        "y": 780,
+        "wires": [
+            [
+                "ae_hist_prep"
+            ]
+        ]
+    },
+    {
+        "id": "ae_hist_prep",
+        "type": "function",
+        "z": "ae_tab",
+        "name": "History",
+        "func": "const h = (msg.req.headers['authorization'] || '');\nif (!h.startsWith('Bearer ')) {\n    msg.headers = {};\n    msg.statusCode = 401;\n    msg.payload = { status: 'error', message: 'Missing token' };\n    return [null, msg];\n}\nconst q = msg.req.query || {};\nlet hours = parseInt(q.hours, 10);\nlet bucket = parseInt(q.bucket, 10);\nif (isNaN(hours) || hours < 1 || hours > 720) hours = 24;\nif (isNaN(bucket) || bucket < 1 || bucket > 1440) bucket = 10;\nmsg.url = env.get('SUPABASE_URL') + '/rest/v1/rpc/sensor_history';\nmsg.headers = { apikey: env.get('SUPABASE_ANON_KEY'), Authorization: h, 'Content-Type': 'application/json' };\nmsg.payload = { p_device_id: env.get('DEVICE_ID'), p_hours: hours, p_bucket_minutes: bucket };\nreturn [msg, null];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 350,
+        "y": 780,
+        "wires": [
+            [
+                "ae_http_rpc"
+            ],
+            [
+                "ae_json_res"
+            ]
+        ]
+    },
+    {
+        "id": "ae_http_rpc",
+        "type": "http request",
+        "z": "ae_tab",
+        "name": "Supabase: sensor_history",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 680,
+        "y": 780,
+        "wires": [
+            [
+                "ae_hist_fmt"
+            ]
+        ]
+    },
+    {
+        "id": "ae_hist_fmt",
+        "type": "function",
+        "z": "ae_tab",
+        "name": "History: trả về JSON",
+        "func": "msg.headers = {};\nif (msg.statusCode === 200 && Array.isArray(msg.payload)) return msg;\nconst body = msg.payload || {};\nmsg.statusCode = (msg.statusCode === 401 || msg.statusCode === 403) ? 401 : 502;\nmsg.payload = { status: 'error', message: body.message || 'Cannot read history from Supabase' };\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 930,
+        "y": 780,
+        "wires": [
+            [
+                "ae_json_res"
+            ]
+        ]
+    },
+    {
+        "id": "ae_catch",
+        "type": "catch",
+        "z": "ae_tab",
+        "name": "",
+        "scope": null,
+        "uncaught": false,
+        "x": 160,
+        "y": 860,
+        "wires": [
+            [
+                "ae_catch_fn"
+            ]
+        ]
+    },
+    {
+        "id": "ae_catch_fn",
+        "type": "function",
+        "z": "ae_tab",
+        "name": "Lỗi -> HTTP 502",
+        "func": "if (!msg.res) return null;\nmsg.headers = {};\nmsg.statusCode = 502;\nmsg.payload = { status: 'error', message: 'Backend error: ' + ((msg.error && msg.error.message) || 'unknown') };\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 400,
+        "y": 860,
+        "wires": [
+            [
+                "ae_json_res"
+            ]
+        ]
+    },
+    {
+        "id": "0260d536ee8a9402",
+        "type": "function",
+        "z": "ae_tab",
+        "name": "function 1",
+        "func": "\nmsg.statusCode = 302;\nmsg.headers = {\n    Location: \"/home\"\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 340,
+        "y": 40,
+        "wires": [
+            [
+                "1ad9f42ace44b5c3"
+            ]
+        ]
+    },
+    {
+        "id": "ed23038b66f12e8b",
+        "type": "http in",
+        "z": "ae_tab",
+        "name": "",
+        "url": "/",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 110,
+        "y": 40,
+        "wires": [
+            [
+                "0260d536ee8a9402"
+            ]
+        ]
+    },
+    {
+        "id": "1ad9f42ace44b5c3",
+        "type": "http response",
+        "z": "ae_tab",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 670,
+        "y": 40,
+        "wires": []
+    }
+]
