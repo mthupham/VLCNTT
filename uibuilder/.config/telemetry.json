@@ -1,7 +1,7 @@
 {
   "uib_version": "7.7.4",
-  "node_version": "v24.16.0",
-  "os_platform": "win32",
+  "node_version": "v25.2.1",
+  "os_platform": "darwin",
   "nr_version": "5.0.9",
   "uib_count": 0,
   "markweb_count": 0,
