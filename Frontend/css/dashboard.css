@@ -1,0 +1,148 @@
+/* System Typography & Theme Reset */
+* {
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  background-color: #f4f3ee;
+  color: #340d1a;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* AeroSense Navigation Bar */
+.header-background {
+  background-color: #48372f;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 28px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.brand-title {
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 1.4rem;
+  letter-spacing: 1.5px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Core Buttons */
+.authentication-button,
+.btn-aero {
+  background-color: #a5bcd6;
+  color: #340d1a;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  border: none;
+  border-radius: 25px;
+  text-align: center;
+  padding: 10px 20px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(52, 13, 26, 0.08);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.authentication-button:hover,
+.btn-aero:hover {
+  background-color: #340d1a;
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(52, 13, 26, 0.25);
+  transform: translateY(-2px);
+}
+
+.authentication-button:active,
+.btn-aero:active {
+  transform: translateY(0) scale(0.97);
+  box-shadow: 0 2px 6px rgba(52, 13, 26, 0.15);
+}
+
+.btn-secondary {
+  background-color: #e2ded4;
+  color: #4a2e27;
+  font-weight: 600;
+  border-radius: 25px;
+  padding: 8px 16px;
+  font-size: 0.88rem;
+  transition: all 0.2s;
+}
+
+.btn-secondary:hover {
+  background-color: #48372f;
+  color: #ffffff;
+}
+
+/* Dashboard Card Styling */
+.dashboard-card {
+  background-color: #ffffff;
+  border-radius: 20px;
+  border: 1px solid rgba(74, 46, 39, 0.08);
+  box-shadow: 0 8px 24px rgba(74, 46, 39, 0.05);
+  padding: 22px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dashboard-card:hover {
+  box-shadow: 0 12px 28px rgba(74, 46, 39, 0.09);
+}
+
+/* IR Signal Beam Animation */
+@keyframes irPulse {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+
+  50% {
+    opacity: 0.8;
+    transform: scale(1.1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.3);
+  }
+}
+
+.ir-beam {
+  animation: irPulse 0.6s ease-out;
+}
+
+/* Notification Toast */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  padding: 14px 22px;
+  border-radius: 16px;
+  background-color: #340d1a;
+  color: #ffffff;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.92rem;
+  transform: translateY(150%);
+  transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  z-index: 100;
+}
+
+.toast.show {
+  transform: translateY(0);
+}

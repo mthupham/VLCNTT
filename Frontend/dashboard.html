@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AeroSense - Smart Environment & Climate Dashboard</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Custom styles -->
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body>
+
+  <!-- ==================== HEADER NAVBAR ==================== -->
+  <header class="header-background">
+    <div class="brand-title">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#a5bcd6" stroke-width="2.5"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"></path>
+        <path d="M9.6 4.6A2 2 0 1 1 11 8H2"></path>
+        <path d="M12.6 19.4A2 2 0 1 0 14 16H2"></path>
+      </svg>
+      AeroSense Dashboard
+    </div>
+
+    <div class="flex items-center gap-4">
+      <!-- User Profile Badge (Function 8) -->
+      <div class="flex items-center gap-2">
+        <div
+          class="w-8 h-8 rounded-full bg-[#a5bcd6] text-[#340d1a] font-bold flex items-center justify-center text-sm shadow-sm">
+          AS
+        </div>
+      </div>
+    </div>
+  </header>
+
+
+  <!-- ==================== MAIN DASHBOARD BODY ==================== -->
+  <main class="flex-1 p-4 md:p-8 max-w-7xl mx-auto w-full space-y-6">
+
+    <!-- ==================== SECTION 1: LIVE SENSOR DATA & ΔT (Function 1) ==================== -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+      <!-- Indoor Sensor Card (DHT11) -->
+      <div class="dashboard-card relative overflow-hidden border-l-4 border-l-[#a5bcd6]">
+        <div class="flex justify-between items-start mb-4">
+          <div>
+            <span class="text-xs font-bold text-gray-500 uppercase tracking-wide">Indoor Sensor (DHT11)</span>
+            <h3 class="text-xl font-bold text-[#4a2e27]">Living Room Climate</h3>
+          </div>
+          <span class="p-2.5 bg-blue-50 text-blue-600 rounded-xl">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          </span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 mt-2">
+          <div>
+            <div class="text-xs text-gray-500">Indoor Temp</div>
+            <div class="text-3xl font-extrabold text-[#340d1a]"><span id="temp-in">--</span>°C</div>
+          </div>
+          <div>
+            <div class="text-xs text-gray-500">Indoor Humidity</div>
+            <div class="text-3xl font-extrabold text-[#340d1a]"><span id="hum-in">--</span>%</div>
+          </div>
+        </div>
+        <div class="mt-4 pt-3 border-t border-gray-100 text-xs text-gray-500 flex justify-between">
+          <span>Protocol: MQTT / ESP32</span>
+          <span id="live-in" class="font-semibold text-gray-400">Waiting for ESP32</span>
+        </div>
+      </div>
+
+      <!-- Outdoor Sensor Card (DS18B20 Waterproof) -->
+      <div class="dashboard-card relative overflow-hidden border-l-4 border-l-[#48372f]">
+        <div class="flex justify-between items-start mb-4">
+          <div>
+            <span class="text-xs font-bold text-gray-500 uppercase tracking-wide">Outdoor Sensor (DS18B20 Waterproof)</span>
+            <h3 class="text-xl font-bold text-[#4a2e27]">External Environment</h3>
+          </div>
+          <span class="p-2.5 bg-amber-50 text-amber-700 rounded-xl">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          </span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 mt-2">
+          <div>
+            <div class="text-xs text-gray-500">Outdoor Temp</div>
+            <div class="text-3xl font-extrabold text-[#340d1a]"><span id="temp-out">--</span>°C</div>
+          </div>
+          <div>
+            <div class="text-xs text-gray-500">Outdoor Humidity</div>
+            <div class="text-3xl font-extrabold text-[#340d1a]"><span id="hum-out">N/A</span></div>
+          </div>
+        </div>
+        <div class="mt-4 pt-3 border-t border-gray-100 text-xs text-gray-500 flex justify-between">
+          <span>Waterproof probe (temperature only)</span>
+          <span id="live-out" class="font-semibold text-gray-400">Waiting for ESP32</span>
+        </div>
+      </div>
+
+      <!-- Smart Temperature Difference Card (Delta T) -->
+      <div class="dashboard-card bg-gradient-to-br from-white to-[#f4f3ee] border-l-4 border-l-[#340d1a]">
+        <div class="flex justify-between items-start mb-3">
+          <div>
+            <span class="text-xs font-bold text-[#48372f] uppercase tracking-wide">Climate Delta (ΔT)</span>
+            <h3 class="text-xl font-bold text-[#4a2e27]">Temp Difference</h3>
+          </div>
+          <span class="p-2.5 bg-purple-100 text-[#340d1a] rounded-xl font-bold">
+            ΔT
+          </span>
+        </div>
+
+        <div class="flex items-baseline gap-2 my-2">
+          <div class="text-4xl font-black text-[#340d1a]"><span id="delta-t">--</span>°C</div>
+          <span class="text-xs text-amber-700 font-semibold bg-amber-100 px-2 py-0.5 rounded-full" id="delta-status">Waiting for data</span>
+        </div>
+
+        <p class="text-xs text-gray-600 mt-2 leading-relaxed" id="delta-recommendation">Waiting for live readings from the ESP32.</p>
+
+        <div class="mt-4 pt-3 border-t border-gray-200/60 flex items-center justify-between text-xs">
+          <span class="text-[#48372f] font-medium">Auto-Adjust Status</span>
+          <span class="font-bold text-emerald-600" id="auto-adjust-badge">Enabled</span>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ==================== SECTION 2: IR TRANSMITTER REMOTE CONTROL (Function 2) & CHART (Function 6) ==================== -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+      <!-- IR Remote Control Transmitter Panel (Function 2) -->
+      <div class="lg:col-span-5 dashboard-card flex flex-col justify-between relative">
+        <!-- Visual IR Transmit Beam Overlay Indicator -->
+        <div id="ir-beam-indicator"
+          class="hidden absolute top-4 right-4 bg-red-500 text-white text-[10px] font-bold px-2 py-1 rounded-full animate-ping">
+          IR TRANSMITTING
+        </div>
+
+        <div>
+          <div class="flex justify-between items-center mb-4">
+            <div>
+              <h3 class="text-lg font-bold text-[#4a2e27]">IR Remote AC Controller</h3>
+              <p class="text-xs text-gray-500">Website &rarr; MQTT &rarr; ESP32 &rarr; IR Transmitter</p>
+            </div>
+            <!-- AC Power Toggle -->
+            <button id="ac-power-btn" onclick="toggleAcPower()" class="btn-aero" style="border-radius: 50%; width: 44px; height: 44px; padding: 0;">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </button>
+          </div>
+
+          <!-- AC Display Screen -->
+          <div class="bg-[#48372f] text-white p-4 rounded-2xl mb-5 flex justify-between items-center shadow-inner">
+            <div>
+              <span class="text-xs text-gray-300 block uppercase">Target AC Temperature</span>
+              <span class="text-3xl font-extrabold text-[#a5bcd6]"><span id="ac-target-temp">--</span>°C</span>
+              <span class="text-xs block text-gray-300 mt-0.5" id="ac-mode-label">Mode: COOL | Fan: AUTO</span>
+            </div>
+            <div class="text-right">
+              <span id="ac-status-badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500 text-white">
+                AC ON
+              </span>
+            </div>
+          </div>
+
+          <!-- Temp Adjustment Buttons -->
+          <div class="flex items-center justify-center gap-4 mb-5">
+            <button onclick="changeAcTemp(-1)" class="btn-secondary text-xl font-bold w-12 h-12 rounded-full flex items-center justify-center">-</button>
+            <span class="text-sm font-semibold text-[#4a2e27]">Set Temperature</span>
+            <button onclick="changeAcTemp(1)" class="btn-secondary text-xl font-bold w-12 h-12 rounded-full flex items-center justify-center">+</button>
+          </div>
+
+          <!-- Mode Selectors -->
+          <div class="mb-4">
+            <label class="text-xs font-bold text-[#4a2e27] uppercase tracking-wider block mb-2">Operating Mode</label>
+            <div class="grid grid-cols-5 gap-1.5">
+              <button onclick="setAcMode('Auto')" class="mode-btn btn-secondary text-xs px-2 py-1.5 text-center active">Auto</button>
+              <button onclick="setAcMode('Cool')" class="mode-btn btn-secondary text-xs px-2 py-1.5 text-center">Cool</button>
+              <button onclick="setAcMode('Heat')" class="mode-btn btn-secondary text-xs px-2 py-1.5 text-center">Heat</button>
+              <button onclick="setAcMode('Fan')" class="mode-btn btn-secondary text-xs px-2 py-1.5 text-center">Fan</button>
+              <button onclick="setAcMode('Dry')" class="mode-btn btn-secondary text-xs px-2 py-1.5 text-center">Dry</button>
+            </div>
+          </div>
+
+          <!-- Auto ΔT Temperature Adjustment Toggle -->
+          <div class="flex items-center justify-between p-3 bg-[#f4f3ee] rounded-xl border border-gray-200">
+            <div>
+              <div class="text-xs font-bold text-[#4a2e27]">Auto ΔT Optimization</div>
+              <div class="text-[11px] text-gray-500">Auto-adjust AC based on outdoor sensor</div>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" id="auto-adjust-toggle" checked onchange="toggleAutoAdjust(this.checked)" class="sr-only peer">
+              <div class="w-9 h-5 bg-gray-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#340d1a]"></div>
+            </label>
+          </div>
+        </div>
+
+        <button onclick="sendIrSignal()" class="authentication-button w-full mt-4">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          Send IR Command Now
+        </button>
+      </div>
+
+      <!-- Realtime & Historical Interactive Chart (Function 6) -->
+      <div class="lg:col-span-7 dashboard-card flex flex-col justify-between">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-4 gap-2">
+          <div>
+            <h3 class="text-lg font-bold text-[#4a2e27]">Temperature & Humidity Trends</h3>
+            <p id="chart-note" class="text-xs text-gray-500">Data stored in Supabase Cloud Database</p>
+          </div>
+          <!-- Timeframe selector -->
+          <div class="flex bg-[#f4f3ee] p-1 rounded-xl text-xs font-medium">
+            <button onclick="updateChartTimeframe('24h')" class="chart-tf-btn px-3 py-1 rounded-lg bg-[#a5bcd6] text-[#340d1a] font-bold">24 Hours</button>
+            <button onclick="updateChartTimeframe('7d')" class="chart-tf-btn px-3 py-1 rounded-lg text-gray-600">7 Days</button>
+          </div>
+        </div>
+
+        <div class="relative flex-1 min-h-[280px]">
+          <canvas id="climateChart"></canvas>
+        </div>
+
+        <div class="flex justify-around pt-3 border-t border-gray-100 text-xs text-gray-500">
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-[#340d1a]"></span> Indoor
+          Temp</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-[#a5bcd6]"></span> Outdoor
+          Temp</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-500"></span>
+          Humidity</span>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ==================== SECTION 3: AI / DS PREDICTIVE ANALYTICS (Function 9) ==================== -->
+    <div class="dashboard-card border-l-4 border-l-[#a5bcd6]">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-4 gap-2">
+        <div>
+          <span class="text-xs font-bold text-[#a5bcd6] bg-[#340d1a] px-2.5 py-0.5 rounded-full inline-block mb-1">AI Data Science Engine</span>
+          <h3 class="text-xl font-bold text-[#4a2e27]">3-Day Climate Forecast & Smart Recommendations</h3>
+        </div>
+        <div class="text-xs text-gray-500">
+          Model: Timeseries Holt-Winters / LSTM Predictive Model
+        </div>
+      </div>
+
+      <!-- 3-Day Forecast Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+        <!-- Tomorrow -->
+        <div class="p-3.5 bg-[#f4f3ee] rounded-xl border border-gray-200 flex justify-between items-center">
+          <div>
+            <div class="text-xs font-bold text-gray-500 uppercase">Tomorrow</div>
+            <div class="text-lg font-bold text-[#340d1a]">--<span class="text-xs font-normal text-gray-500"></span></div>
+            <div class="text-xs text-gray-600">Humidity --</div>
+          </div>
+          <div class="text-amber-600">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Day +2 -->
+        <div class="p-3.5 bg-[#f4f3ee] rounded-xl border border-gray-200 flex justify-between items-center">
+          <div>
+            <div class="text-xs font-bold text-gray-500 uppercase">Day +2</div>
+            <div class="text-lg font-bold text-[#340d1a]">--<span class="text-xs font-normal text-gray-500"></span></div>
+            <div class="text-xs text-gray-600">Humidity --</div>
+          </div>
+          <div class="text-blue-500">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Day +3 -->
+        <div class="p-3.5 bg-[#f4f3ee] rounded-xl border border-gray-200 flex justify-between items-center">
+          <div>
+            <div class="text-xs font-bold text-gray-500 uppercase">Day +3</div>
+            <div class="text-lg font-bold text-[#340d1a]">--<span class="text-xs font-normal text-gray-500"></span></div>
+            <div class="text-xs text-gray-600">Humidity --</div>
+          </div>
+          <div class="text-amber-500">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI Smart Recommendation Insight Box -->
+      <div class="p-4 bg-gradient-to-r from-[#48372f] to-[#340d1a] text-white rounded-xl flex items-start gap-3">
+        <span class="p-2 bg-white/10 rounded-lg text-[#a5bcd6]">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+        </span>
+        <div class="text-xs leading-relaxed">
+          <strong class="text-[#a5bcd6] block text-sm mb-0.5">AI Climate Insight:</strong>
+          No forecast available yet. It will appear once the prediction service has enough stored history.
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ==================== SECTION 4: NOTIFICATIONS (Function 7) & EMAIL ALERTS (Function 11) ==================== -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+      <!-- Mobile Push Notification Feed (Function 7) -->
+      <div class="dashboard-card">
+        <div class="flex justify-between items-center mb-4">
+          <div>
+            <h3 class="text-lg font-bold text-[#4a2e27]">Push Notifications</h3>
+            <p class="text-xs text-gray-500">Mobile phone instant alerts & system notices</p>
+          </div>
+          <button onclick="triggerTestPushNotif()" class="btn-secondary text-xs">Test Mobile Push</button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="font-bold text-[#4a2e27] block mb-1">High Temp Threshold (°C)</label>
+            <input type="number" id="alert-temp-high" value="36" class="w-full p-2 border border-gray-300 rounded-xl bg-[#f4f3ee] outline-none focus:border-[#a5bcd6]">
+          </div>
+          <div>
+            <label class="font-bold text-[#4a2e27] block mb-1">High Humidity Threshold (%)</label>
+            <input type="number" id="alert-hum-high" value="85" class="w-full p-2 border border-gray-300 rounded-xl bg-[#f4f3ee] outline-none focus:border-[#a5bcd6]">
+          </div>
+        </div>
+
+        <!-- Push Logs List -->
+        <div id="push-log-container" class="space-y-3 max-h-[220px] overflow-y-auto pr-1">
+          <div class="p-3 bg-[#f4f3ee] rounded-xl flex items-start gap-3 text-xs border border-gray-200">
+            <span class="p-1.5 bg-blue-100 text-blue-700 rounded-lg font-bold">PUS</span>
+            <div class="flex-1">
+              <div class="flex justify-between font-bold text-[#340d1a]">
+                <span>Temperature Delta Alert</span>
+                <span class="text-gray-400 font-normal">10m ago</span>
+              </div>
+              <p class="text-gray-600 mt-0.5">Outdoor temperature exceeded indoor by 5.9°C. Auto-cooling engaged.</p>
+            </div>
+          </div>
+
+          <div class="p-3 bg-[#f4f3ee] rounded-xl flex items-start gap-3 text-xs border border-gray-200">
+            <span class="p-1.5 bg-purple-100 text-purple-700 rounded-lg font-bold">AI</span>
+            <div class="flex-1">
+              <div class="flex justify-between font-bold text-[#340d1a]">
+                <span>AI Forecast Insight Ready</span>
+                <span class="text-gray-400 font-normal">1h ago</span>
+              </div>
+              <p class="text-gray-600 mt-0.5">3-Day predictive climate model generated successfully.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Email Alert Configuration Panel (Function 11) -->
+      <div class="dashboard-card">
+        <div class="flex justify-between items-center mb-3">
+          <div>
+            <h3 class="text-lg font-bold text-[#4a2e27]">Email Alert Rules</h3>
+            <p class="text-xs text-gray-500">Backend auto email notification threshold settings</p>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer">
+            <input type="checkbox" id="email-alert-enable" checked class="sr-only peer">
+            <div class="w-9 h-5 bg-gray-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#340d1a]"></div>
+          </label>
+        </div>
+
+        <form onsubmit="saveEmailSettings(event)" class="space-y-3 text-xs">
+          <div>
+            <label class="font-bold text-[#4a2e27] block mb-1">Target Alert Email</label>
+            <input type="email" id="alert-email" value="admin@aerosense-home.com" required class="w-full p-2 border border-gray-300 rounded-xl bg-[#f4f3ee] outline-none focus:border-[#a5bcd6]">
+          </div>
+
+          <div class="flex gap-2 pt-1">
+            <button type="submit" class="authentication-button flex-1 py-2">
+              Save Alert Rules
+            </button>
+            <button type="button" onclick="showToast('Simulated warning email sent to target user!')" class="btn-secondary">
+              Test Email
+            </button>
+          </div>
+        </form>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-[#48372f] text-white/70 text-xs py-4 text-center mt-8">
+    AeroSense Smart Environment System &copy; 2026. ESP32 + MQTT Telemetry Architecture.
+  </footer>
+
+  <!-- ==================== NOTIFICATION TOAST ==================== -->
+  <div id="toast" class="toast">
+    <svg width="20" height="20" fill="none" stroke="#a5bcd6" viewBox="0 0 24 24" stroke-width="2.5">
+      <path stroke-linecap="round" stroke-linejoin="round"
+        d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+    </svg>
+    <span id="toast-message">Notification message</span>
+  </div>
+
+
+  <!-- ==================== DASHBOARD JAVASCRIPT ==================== -->
+  <script src="./script/api.js"></script>
+  <script src="./script/dashboard.js"></script>
+</body>
+
+</html>

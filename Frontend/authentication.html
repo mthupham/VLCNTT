@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AeroSense - Authentication</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: #f4f3ee;
+      color: #340d1a;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header-background {
+      background-color: #48372f;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 28px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      z-index: 20;
+    }
+
+    .nav-brand {
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+    }
+
+    .button-content {
+      color: #ffffff;
+      padding: 8px 18px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+      background: transparent;
+      border: none;
+    }
+
+    .button-content:hover {
+      background-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .button-content.active {
+      background-color: rgba(255, 255, 255, 0.2);
+      font-weight: 600;
+    }
+
+    .body-background {
+      background-color: #f4f3ee;
+      width: 100%;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 20px;
+      gap: 20px;
+    }
+
+    .brand-name {
+      color: #4a2e27;
+      font-weight: 800;
+      font-size: clamp(2.5rem, 5vw, 3.6rem);
+      letter-spacing: 1.5px;
+      text-align: center;
+      margin: 0;
+      line-height: 1.1;
+    }
+
+    .brand-tagline {
+      color: #48372f;
+      opacity: 0.8;
+      font-size: 1.05rem;
+      margin-top: 4px;
+      text-align: center;
+    }
+
+    .auth-card {
+      background-color: #ffffff;
+      border-radius: 24px;
+      width: 100%;
+      max-width: 900px;
+      box-shadow: 0 12px 32px rgba(74, 46, 39, 0.08);
+      overflow: hidden;
+      display: flex;
+      flex-direction: row;
+      border: 1px solid rgba(74, 46, 39, 0.06);
+    }
+
+    .auth-banner {
+      background: linear-gradient(135deg, #48372f 0%, #340d1a 100%);
+      color: #ffffff;
+      padding: 44px 36px;
+      width: 42%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .auth-banner::before {
+      content: '';
+      position: absolute;
+      top: -30%;
+      right: -30%;
+      width: 260px;
+      height: 260px;
+      background: rgba(165, 188, 214, 0.15);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .auth-form-container {
+      padding: 40px clamp(20px, 5vw, 44px);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tab-switcher {
+      display: flex;
+      background-color: #f4f3ee;
+      padding: 4px;
+      border-radius: 30px;
+      margin-bottom: 28px;
+    }
+
+    .tab-button {
+      flex: 1;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 25px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #48372f;
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .tab-button.active {
+      background-color: #a5bcd6;
+      color: #340d1a;
+      box-shadow: 0 2px 8px rgba(52, 13, 26, 0.12);
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 18px;
+      position: relative;
+    }
+
+    .input-label {
+      color: #4a2e27;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-wrapper input {
+      width: 100%;
+      padding: 12px 16px;
+      padding-right: 42px;
+      border: 1.5px solid #e2ded4;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      color: #340d1a;
+      background-color: #fcfbf8;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .input-wrapper input:focus {
+      border-color: #a5bcd6;
+      background-color: #ffffff;
+      box-shadow: 0 0 0 4px rgba(165, 188, 214, 0.3);
+    }
+
+    .authentication-button {
+      background-color: #a5bcd6;
+      color: #340d1a;
+      font-size: 1rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 25px;
+      width: 100%;
+      padding: 14px 20px;
+      margin-top: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(52, 13, 26, 0.08);
+      transition: all 0.25s ease;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .authentication-button:hover {
+      background-color: #340d1a;
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .form-options {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      margin-bottom: 20px;
+      color: #48372f;
+    }
+
+    .remember-me {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .forgot-password {
+      color: #4a2e27;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .strength-meter {
+      height: 4px;
+      width: 100%;
+      background-color: #e2ded4;
+      border-radius: 2px;
+      margin-top: 6px;
+      overflow: hidden;
+    }
+
+    .strength-bar {
+      height: 100%;
+      width: 0%;
+      transition: width 0.3s ease, background-color 0.3s ease;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      padding: 14px 24px;
+      border-radius: 16px;
+      background-color: #340d1a;
+      color: #ffffff;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.95rem;
+      transform: translateY(120%);
+      transition: transform 0.3s ease;
+      z-index: 1000;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+    }
+
+    @media (max-width: 768px) {
+      .auth-card {
+        flex-direction: column;
+        max-width: 480px;
+      }
+
+      .auth-banner {
+        width: 100%;
+        padding: 28px 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header-background">
+    <a href="#" class="nav-brand">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a5bcd6" stroke-width="2.5"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"></path>
+        <path d="M9.6 4.6A2 2 0 1 1 11 8H2"></path>
+        <path d="M12.6 19.4A2 2 0 1 0 14 16H2"></path>
+      </svg>
+      AeroSense
+    </a>
+    <nav class="nav-links">
+      <button class="button-content active" onclick="switchTab('login')">Home</button>
+    </nav>
+  </header>
+
+  <main class="body-background">
+    <div class="text-center mb-2">
+      <h1 class="brand-name">AeroSense</h1>
+      <p class="brand-tagline">Smart Air-Conditioner Control</p>
+    </div>
+
+    <div class="auth-card">
+      <div class="auth-banner">
+        <div>
+          <div class="inline-block p-3 bg-white/10 rounded-2xl mb-4">
+            <svg class="w-8 h-8 text-[#a5bcd6]" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path>
+            </svg>
+          </div>
+          <h2 class="text-2xl font-bold mb-2">Smart Air-Conditioner for your own home</h2>
+          <p class="text-sm opacity-80 leading-relaxed">
+            Monitor the temperature in real-time, even when you far away.
+          </p>
+        </div>
+        <div class="mt-8 pt-6 border-t border-white/10 text-xs opacity-70">
+          &copy; 2026 AeroSense Systems Inc.
+        </div>
+      </div>
+
+      <div class="auth-form-container">
+        <div class="tab-switcher">
+          <button type="button" class="tab-button active" id="tab-login" onclick="switchTab('login')">Log In</button>
+          <button type="button" class="tab-button" id="tab-signup" onclick="switchTab('signup')">Create Account</button>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <form id="login-form" onsubmit="handleLogin(event)" class="block">
+          <div class="input-group">
+            <label class="input-label">Username or Email</label>
+            <div class="input-wrapper">
+              <input type="text" id="login-identifier" required placeholder="user@aerosense.com">
+            </div>
+          </div>
+          <div class="input-group">
+            <label class="input-label">Password</label>
+            <div class="input-wrapper">
+              <input type="password" id="login-password" required placeholder="••••••••••••">
+            </div>
+          </div>
+          <div class="form-options">
+            <label class="remember-me"><input type="checkbox" id="remember-me"> Remember me</label>
+            <a href="#" class="forgot-password" onclick="showToast('Password reset link sent!')">Forgot password?</a>
+          </div>
+          <button type="submit" class="authentication-button">Log In</button>
+        </form>
+
+        <!-- SIGNUP FORM -->
+        <form id="signup-form" onsubmit="handleSignup(event)" class="hidden">
+          <div class="input-group">
+            <label class="input-label">Username</label>
+            <div class="input-wrapper">
+              <input type="text" id="signup-username" required placeholder="alex_sky">
+            </div>
+          </div>
+          <div class="input-group">
+            <label class="input-label">Email Address</label>
+            <div class="input-wrapper">
+              <input type="email" id="signup-email" required placeholder="alex@example.com">
+            </div>
+          </div>
+          <div class="input-group">
+            <label class="input-label">Password</label>
+            <div class="input-wrapper">
+              <input type="password" id="signup-password" required oninput="checkPasswordStrength(this.value)">
+            </div>
+            <div class="strength-meter">
+              <div class="strength-bar" id="strength-bar"></div>
+            </div>
+          </div>
+          <div class="form-options">
+            <label class="remember-me"><input type="checkbox" required> Accept Terms</label>
+          </div>
+          <button type="submit" class="authentication-button">Create Account</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <div id="toast" class="toast"><span id="toast-message"></span></div>
+  <script src="./script/api.js"></script>
+  <script src="./script/auth.js"></script>
+</body>
+
+</html>

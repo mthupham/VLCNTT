@@ -1,12 +1,23 @@
 {
   "name": "aerosense-backend",
   "version": "1.0.0",
+  "private": true,
+  "description": "AeroSense - Node-RED backend",
   "scripts": {
-    "start": "node index.js"
+    "start": "node-red --settings ./settings.js --userDir ."
   },
   "dependencies": {
     "@flowfuse/node-red-dashboard": "1.36.0",
-    "express": "^4.18.2",
-    "node-red": "^3.1.0"
+    "dotenv": "^18.0.10",
+    "node-red": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "node-red": {
+    "settings": {
+      "flowFile": "flows.json",
+      "credentialsFile": "flows_cred.json"
+    }
   }
 }

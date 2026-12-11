@@ -1,0 +1,87 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+    <title>AeroSense</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f7f9fc;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #263238;
+        }
+
+        .loading {
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            color: #2563eb;
+            margin-bottom: 12px;
+        }
+
+        .message {
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        .spinner {
+            width: 30px;
+            height: 30px;
+            margin: 20px auto 0;
+            border: 3px solid #dbeafe;
+            border-top-color: #2563eb;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="loading">
+        <div class="logo">AeroSense</div>
+        <div class="message">Redirecting...</div>
+        <div class="spinner"></div>
+    </div>
+
+    <script>
+        (function () {
+            const TOKEN_KEY = "aerosense_token";
+            const USER_KEY = "aerosense_user";
+
+            const token = localStorage.getItem(TOKEN_KEY);
+            const user = localStorage.getItem(USER_KEY);
+
+            if (token && user) {
+                window.location.replace("./dashboard.html");
+            } else {
+                localStorage.removeItem(TOKEN_KEY);
+                localStorage.removeItem(USER_KEY);
+
+                window.location.replace("./authentication.html");
+            }
+        })();
+    </script>
+</body>
+</html>
+```
