@@ -8,6 +8,16 @@ require("dotenv").config({
 });
 
 const adminHash = process.env.ADMIN_PASSWORD_HASH;
+
+const corsOrigins = [
+  "http://127.0.0.1:5500",
+  "http://localhost:5500",
+  ...(process.env.CORS_ORIGINS || "")
+    .split(",")
+    .map(s => s.trim())
+    .filter(Boolean)
+];
+
 console.log("AEROSENSE SETTINGS.JS LOADED");
 module.exports = {
   flowFile: 'flows.json',
@@ -28,7 +38,7 @@ module.exports = {
   httpNodeRoot: '/',
 
   httpNodeCors: {
-    origin: "http://127.0.0.1:5500",
+    origin: corsOrigins,
     methods: "GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS",
     allowedHeaders: [
         "Authorization",
