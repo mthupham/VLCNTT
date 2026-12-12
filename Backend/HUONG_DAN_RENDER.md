@@ -12,8 +12,11 @@ render.yaml     <- (tuỳ chọn) khai báo dịch vụ
 
 ## 2. Tạo dịch vụ trên Render
 New → **Web Service** → chọn repo.
+- Root Directory: `Backend`
 - Runtime: Node · Build: `npm install` · Start: `npm start`
 - Health check path: `/api/config`
+
+Frontend được deploy riêng trên Vercel: đặt **Root Directory** là `Frontend` và deploy trang tĩnh (không cần build command). Frontend hiện gọi API tại `https://aerosense-backend-ew5e.onrender.com` trong `Frontend/script/api.js`; nếu URL backend thay đổi, cập nhật URL này và đặt `CORS_ORIGINS` trên Render thành origin frontend chính xác.
 
 ### Environment (Render → Environment). Đây là nơi duy nhất chứa bí mật
 | Biến | Giá trị |
@@ -32,12 +35,12 @@ npx node-red-admin hash-pw
 ```
 Nhập mật khẩu, copy chuỗi `$2b$08$...` dán vào `ADMIN_PASSWORD_HASH`. Editor sẽ ở `https://<tên>.onrender.com/admin` (user `admin`). **Không đặt biến này thì editor bị tắt hẳn**, backend vẫn chạy.
 
-## 3. Cài OneSignal cho domain Render
+## 3. Cài OneSignal cho frontend trên Vercel
 1. OneSignal → app của bạn → **Settings → Push & In-App → Web**.
-2. **Site URL** = `https://<tên>.onrender.com` (đúng domain, có `https://`, không có dấu `/` cuối).
-3. **Tắt** Local Testing (Render đã có HTTPS thật), bật Auto Resubscribe.
-4. Service Worker để mặc định (`OneSignalSDKWorker.js`): backend đã phục vụ sẵn tại `https://<tên>.onrender.com/OneSignalSDKWorker.js`. Mở thử link này, phải thấy một dòng `importScripts(...)`.
-5. Mở `https://<tên>.onrender.com/home` trên điện thoại → đăng nhập → **Enable push** → cho phép → **Test Mobile Push**.
+2. **Site URL** = origin frontend, hiện là `https://aerosense-frontend.vercel.app` (đúng domain, có `https://`, không có dấu `/` cuối).
+3. **Tắt** Local Testing (Vercel đã có HTTPS thật), bật Auto Resubscribe.
+4. Giữ đường dẫn service worker mặc định (`OneSignalSDKWorker.js`). File `Frontend/OneSignalSDKWorker.js` được deploy cùng frontend và phải mở được tại `https://aerosense-frontend.vercel.app/OneSignalSDKWorker.js`. Service worker phải cùng origin với trang web; endpoint worker trên Render không dùng được cho frontend Vercel.
+5. Mở `https://aerosense-frontend.vercel.app/` trên điện thoại → đăng nhập → **Enable push** → cho phép → **Test Mobile Push**. Không mở `/home` trên Render: Render chỉ phục vụ API, không host giao diện frontend.
 
 iPhone: iOS 16.4+ và phải *Add to Home Screen* trước. Android Chrome nhận trực tiếp.
 

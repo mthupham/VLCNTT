@@ -1,3 +1,14 @@
-Cài clooudflare trên máy
-chạy lệnh cloudflared tunnel --url http://localhost:1880 
-r lấy tên miền thêm /home để truy cập vào web
+Deploy AeroSense
+===============
+
+Production:
+- Deploy Backend as a Render web service with Root Directory set to Backend.
+- Deploy Frontend as a static Vercel site with Root Directory set to Frontend.
+- Open https://aerosense-frontend.vercel.app/ for the web app. The Render service is an API; it does not host /home or the frontend pages.
+- The frontend API URL is configured in Frontend/script/api.js. If the Render URL changes, update it there and set CORS_ORIGINS on Render to the frontend origin.
+- Set the OneSignal Site URL to the frontend origin. The frontend deployment must serve Frontend/OneSignalSDKWorker.js at its root.
+
+Local testing:
+- Serve the Frontend folder with a static server such as VS Code Live Server on port 5500.
+- Run the Node-RED backend locally on port 1880.
+- A cloudflared tunnel to localhost:1880 exposes the backend API only; it does not publish the frontend. Do not append /home to the backend URL.
