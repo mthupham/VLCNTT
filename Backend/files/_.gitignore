@@ -1,6 +1,0 @@
-node_modules/
-flows_cred.json
-.config*.json
-.sessions.json
-*.backup
-.env
