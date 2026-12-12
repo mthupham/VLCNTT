@@ -1,0 +1,17 @@
+# Xử lý dữ liệu & Machine Learning
+numpy>=1.26.0
+pandas>=2.2.0
+scikit-learn>=1.4.0
+joblib>=1.3.2
+
+# Kết nối Supabase & gọi API thời tiết Open-Meteo
+supabase>=2.4.0
+requests>=2.31.0
+python-dotenv>=1.0.1
+
+# Web Framework & Server mở API cho Node-RED
+fastapi>=0.110.0
+uvicorn[standard]>=0.29.0
+
+# Tự động train lại mô hình định kỳ (tùy chọn)
+apscheduler>=3.10.4

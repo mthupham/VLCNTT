@@ -78,10 +78,34 @@ function initChart() {
 }
 
 // Save Email Settings (Function 11)
-function saveEmailSettings(e) {
-  e.preventDefault();
-  const email = document.getElementById('alert-email').value;
-  showToast(`Email alert configurations updated for ${email}`);
+async function sendEmail(e) {
+    e.preventDefault();
+
+    const button = e.submitter;
+    const email = document.getElementById('alert-email').value.trim();
+
+    if (button) {
+        button.disabled = true;
+        button.textContent = 'Sending report...';
+    }
+
+    try {
+        const result = await apiPost('/api/email-report', {
+            email: email,
+            period: 7
+        });
+
+        showToast(result.message || 'Weekly report sent successfully.');
+
+    } catch (error) {
+        showToast('Could not send report: ' + error.message);
+
+    } finally {
+        if (button) {
+            button.disabled = false;
+            button.textContent = 'Send to Email: 7-day report';
+        }
+    }
 }
 
 // Toast System
@@ -437,6 +461,15 @@ function showToast(msg) {
 
   function start() {
     prepareUi();
+    apiGet('/api/email-alerts').then(function (result) {
+      if (!result || !result.settings) return;
+      var email = $('alert-email');
+      var enabled = $('email-alert-enable');
+      if (email) email.value = result.settings.email;
+      if (enabled) enabled.checked = result.settings.enabled;
+    }).catch(function (e) {
+      toast('Could not load email alert settings: ' + e.message);
+    });
     apiGet('/api/config', { auth: false }).then(function (c) {
       cfg = c || cfg; initPush();
     }).catch(function (e) {

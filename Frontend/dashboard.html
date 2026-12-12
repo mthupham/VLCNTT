@@ -362,16 +362,11 @@
       <div class="dashboard-card">
         <div class="flex justify-between items-center mb-3">
           <div>
-            <h3 class="text-lg font-bold text-[#4a2e27]">Email Alert Rules</h3>
-            <p class="text-xs text-gray-500">Backend auto email notification threshold settings</p>
+            <h3 class="text-lg font-bold text-[#4a2e27]">Email Alert</h3>
           </div>
-          <label class="relative inline-flex items-center cursor-pointer">
-            <input type="checkbox" id="email-alert-enable" checked class="sr-only peer">
-            <div class="w-9 h-5 bg-gray-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#340d1a]"></div>
-          </label>
         </div>
 
-        <form onsubmit="saveEmailSettings(event)" class="space-y-3 text-xs">
+        <form onsubmit="sendEmail(event)" class="space-y-3 text-xs">
           <div>
             <label class="font-bold text-[#4a2e27] block mb-1">Target Alert Email</label>
             <input type="email" id="alert-email" value="admin@aerosense-home.com" required class="w-full p-2 border border-gray-300 rounded-xl bg-[#f4f3ee] outline-none focus:border-[#a5bcd6]">
@@ -379,10 +374,7 @@
 
           <div class="flex gap-2 pt-1">
             <button type="submit" class="authentication-button flex-1 py-2">
-              Save Alert Rules
-            </button>
-            <button type="button" onclick="showToast('Simulated warning email sent to target user!')" class="btn-secondary">
-              Test Email
+              Send to Email: 7-day report
             </button>
           </div>
         </form>

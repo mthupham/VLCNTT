@@ -26,14 +26,14 @@ module.exports = {
 
   // Neu khong dat mat khau -> TAT HAN editor (backend van chay binh thuong)
   httpAdminRoot: adminHash ? '/admin' : false,
-  adminAuth: adminHash ? {
+/*   adminAuth: adminHash ? {
     type: 'credentials',
     users: [{
       username: process.env.ADMIN_USER || 'admin',
       password: adminHash,
       permissions: '*'
     }]
-  } : undefined,
+  } : undefined, */
 
   // Trang web (/home, /mainmenu, /api/...) phuc vu o goc "/"
   httpNodeRoot: '/',

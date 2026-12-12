@@ -9,7 +9,8 @@
   "dependencies": {
     "@flowfuse/node-red-dashboard": "1.36.0",
     "dotenv": "^18.0.10",
-    "node-red": "^4.0.0"
+    "node-red": "^4.0.0",
+    "node-red-node-email": "~5.2.5"
   },
   "engines": {
     "node": ">=20"

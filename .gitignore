@@ -6,3 +6,12 @@ flows_cred.json
 *.backup
 .env
 Backend/package-lock.json
+
+# Python ML Service
+ml-service/venv/
+ml-service/__pycache__/
+*.pyc
+ml-service/models/*.joblib
+
+data/*.csv
+data
