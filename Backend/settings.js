@@ -12,6 +12,7 @@ const adminHash = process.env.ADMIN_PASSWORD_HASH;
 const corsOrigins = [
   "http://127.0.0.1:5500",
   "http://localhost:5500",
+    "https://aerosense-frontend.vercel.app",
   ...(process.env.CORS_ORIGINS || "")
     .split(",")
     .map(s => s.trim())
