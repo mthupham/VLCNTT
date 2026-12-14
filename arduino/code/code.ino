@@ -1,28 +1,28 @@
 /*
- * AeroSense - Dieu hoa thong minh (ESP32)
- * ---------------------------------------------------------------
- * Chuc nang:
- *  - DHT11  (trong phong)  -> ESP -> MQTT -> Backend -> Web      (Luong 1)
- *  - Web -> Backend -> MQTT -> ESP -> IR Daikin216               (Luong 2)
- *  - DS18B20 (ngoai phong) -> ESP -> LCD 16x2                    (YC01)
- *  - Web server tu xay dung de cau hinh WiFi (captive portal)    (YC11/12)
+- AeroSense - Dieu hoa thong minh (ESP32) - Phien ban TOSHIBA AC
+- ---------------------------------------------------------------
+- Chuc nang:
+-  - DHT11  (trong phong)  -> ESP -> MQTT -> Backend -> Web      (Luong 1)
+-  - Web -> Backend -> MQTT -> ESP -> IR Toshiba AC              (Luong 2)
+-  - DS18B20 (ngoai phong) -> ESP -> LCD 16x2                    (YC01)
+-  - Web server tu xay dung de cau hinh WiFi (captive portal)    (YC11/12)
  *
- * Thu vien can cai (Library Manager):
- *  IRremoteESP8266, DHT sensor library (+ Adafruit Unified Sensor),
- *  OneWire, DallasTemperature, LiquidCrystal_I2C, PubSubClient, ArduinoJson (v7)
+- Thu vien can cai (Library Manager):
+-  IRremoteESP8266, DHT sensor library (+ Adafruit Unified Sensor),
+-  OneWire, DallasTemperature, LiquidCrystal_I2C, PubSubClient, ArduinoJson (v7)
  *
- * Noi day:
- *  DHT11 DATA   -> GPIO15
- *  DS18B20 DATA -> GPIO5  (can tro keo len 4.7k neu module khong co)
- *  IR LED       -> GPIO4  (qua dien tro ~100-220 ohm hoac module IR)
- *  LCD I2C      -> SDA GPIO21, SCL GPIO22 (dia chi 0x27, neu khong len thu 0x3F)
- *  Nut BOOT (GPIO0): giu >= 3 giay de xoa WiFi, vao che do cau hinh
+- Noi day:
+-  DHT11 DATA   -> GPIO15
+-  DS18B20 DATA -> GPIO5  (can tro keo len 4.7k neu module khong co)
+-  IR LED       -> GPIO4  (qua dien tro ~100-220 ohm hoac module IR)
+-  LCD I2C      -> SDA GPIO21, SCL GPIO22 (dia chi 0x27, neu khong len thu 0x3F)
+-  Nut BOOT (GPIO0): giu >= 3 giay de xoa WiFi, vao che do cau hinh
  *
- * MQTT topic (<id> = Device ID, mac dinh "aerosense01"):
- *  PUB aerosense/<id>/sensor     {"temp_in","hum_in","temp_out","delta","rssi","uptime"}
- *  PUB aerosense/<id>/status     "online" / "offline" (retained, LWT)
- *  PUB aerosense/<id>/ir/state   trang thai may lanh hien tai (retained)
- *  SUB aerosense/<id>/ir/cmd     {"power":true,"temp":24,"mode":"cool","fan":"auto","swing":false}
+- MQTT topic (<id> = Device ID, mac dinh "aerosense012414"):
+-  PUB aerosense/<id>/sensor     {"temp_in","hum_in","temp_out","delta","rssi","uptime"}
+-  PUB aerosense/<id>/status     "online" / "offline" (retained, LWT)
+-  PUB aerosense/<id>/ir/state   trang thai may lanh hien tai (retained)
+-  SUB aerosense/<id>/ir/cmd     {"power":true,"temp":24,"mode":"cool","fan":"auto","swing":false}
  */
 
 #include <Arduino.h>
@@ -39,7 +39,7 @@
 #include <LiquidCrystal_I2C.h>
 #include <IRremoteESP8266.h>
 #include <IRsend.h>
-#include <ir_Daikin.h>
+#include <ir_Toshiba.h>
 
 // ======================== PIN & HANG SO ========================
 #define PIN_DHT 15
@@ -63,7 +63,7 @@ DHT dht(PIN_DHT, DHT_TYPE);
 OneWire oneWire(PIN_DS18B20);
 DallasTemperature ds18b20(&oneWire);
 LiquidCrystal_I2C lcd(LCD_ADDR, 16, 2);
-IRDaikin216 ac(PIN_IR);
+IRToshibaAC ac(PIN_IR);
 
 WiFiClient wifiClient;
 PubSubClient mqtt(wifiClient);
@@ -82,13 +82,11 @@ struct Config {
 
 // ======================== TRANG THAI ========================
 bool portalMode = false;
-
 float tempIn = NAN, humIn = NAN, tempOut = NAN;
 
-// Trang thai may lanh
 struct AcState {
   bool power = false;
-  uint8_t temp = 25;
+  uint8_t temp = 24;
   String mode = "cool";
   String fan = "auto";
   bool swing = false;
@@ -158,42 +156,52 @@ void updateLcd() {
   lcd.print(String(l2) + "                ");
 }
 
-
+// ======================== DIEU KHIEN MAY LANH TOSHIBA (IR) ========================
 uint8_t modeFromString(const String &m) {
-  if (m == "heat") return kDaikinHeat;
-  if (m == "dry") return kDaikinDry;
-  if (m == "fan") return kDaikinFan;
-  if (m == "auto") return kDaikinAuto;
-  return kDaikinCool;
+  if (m == "heat") return kToshibaAcHeat;
+  if (m == "dry") return kToshibaAcDry;
+  if (m == "fan") return kToshibaAcFan;
+  if (m == "auto") return kToshibaAcAuto;
+  return kToshibaAcCool;
 }
 
 uint8_t fanFromString(const String &f) {
-  if (f == "low" || f == "min") return kDaikinFanMin;
-  if (f == "med" || f == "mid") return kDaikinFanMed;
-  if (f == "high" || f == "max") return kDaikinFanMax;
-  if (f == "quiet") return kDaikinFanQuiet;
-  return kDaikinFanAuto;
+  if (f == "low" || f == "min") return kToshibaAcFanMin;
+  if (f == "med" || f == "mid") return kToshibaAcFanMed;
+  if (f == "high" || f == "max") return kToshibaAcFanMax;
+  return kToshibaAcFanAuto;
 }
 
 void sendIr() {
-  ac.setPower(acState.power);
+  if (!acState.power) {
+    // Khi tat may lanh: chi gui duy nhat lenh OFF
+    ac.off();
+    ac.send();
+    Serial.println("[IR-TOSHIBA] OFF");
+    return;
+  }
+
+  // Khi bat may lanh: gui day du thong so cai dat
+  ac.on();
   ac.setMode(modeFromString(acState.mode));
   ac.setTemp(acState.temp);
   ac.setFan(fanFromString(acState.fan));
-  ac.setSwingVertical(acState.swing);
-  ac.setSwingHorizontal(acState.swing);
+  ac.setSwing(acState.swing ? kToshibaAcSwingOn : kToshibaAcSwingOff);
   ac.send();
-  Serial.println("[IR] " + ac.toString());
+
+  Serial.println("[IR-TOSHIBA] " + ac.toString());
 }
 
 void publishAcState() {
   if (!mqtt.connected()) return;
   JsonDocument doc;
   doc["power"] = acState.power;
-  doc["temp"] = acState.temp;
-  doc["mode"] = acState.mode;
-  doc["fan"] = acState.fan;
-  doc["swing"] = acState.swing;
+  if (acState.power) {
+    doc["temp"] = acState.temp;
+    doc["mode"] = acState.mode;
+    doc["fan"] = acState.fan;
+    doc["swing"] = acState.swing;
+  }
   char buf[200];
   size_t n = serializeJson(doc, buf, sizeof(buf));
   mqtt.publish(tIrState.c_str(), (const uint8_t *)buf, n, true);
@@ -213,13 +221,23 @@ void mqttCallback(char *topic, byte *payload, unsigned int len) {
       Serial.println("[IR] JSON loi");
       return;
     }
-    if (doc["power"].is<bool>()) acState.power = doc["power"];
-    if (doc["temp"].is<int>()) acState.temp = constrain((int)doc["temp"], 16, 30);
-    if (doc["mode"].is<const char *>()) acState.mode = String((const char *)doc["mode"]);
-    if (doc["fan"].is<const char *>()) acState.fan = String((const char *)doc["fan"]);
-    if (doc["swing"].is<bool>()) acState.swing = doc["swing"];
-    acState.mode.toLowerCase();
-    acState.fan.toLowerCase();
+
+    if (doc["power"].is<bool>()) {
+      acState.power = doc["power"];
+    }
+
+    // Chi cap nhat cac thong so khac khi lenh khong phai la tat nguon
+    if (acState.power) {
+      if (doc["temp"].is<int>()) {
+        acState.temp = constrain((int)doc["temp"], kToshibaAcMinTemp, kToshibaAcMaxTemp);
+      }
+      if (doc["mode"].is<const char *>()) acState.mode = String((const char *)doc["mode"]);
+      if (doc["fan"].is<const char *>()) acState.fan = String((const char *)doc["fan"]);
+      if (doc["swing"].is<bool>()) acState.swing = doc["swing"];
+      acState.mode.toLowerCase();
+      acState.fan.toLowerCase();
+    }
+
     sendIr();
     publishAcState();
   }
@@ -232,7 +250,6 @@ void mqttConnect() {
 
   String clientId = "aerosense-" + cfg.deviceId + "-" + String((uint32_t)ESP.getEfuseMac(), HEX);
   Serial.print("[MQTT] Ket noi " + cfg.mqttHost + " ... ");
-  // LWT: neu mat ket noi dot ngot broker se tu publish "offline"
   if (mqtt.connect(clientId.c_str(), nullptr, nullptr, tStatus.c_str(), 1, true, "offline")) {
     Serial.println("OK");
     mqtt.publish(tStatus.c_str(), "online", true);
@@ -267,7 +284,8 @@ void readSensors() {
 
   ds18b20.requestTemperatures();
   float to = ds18b20.getTempCByIndex(0);
-  if (to != DEVICE_DISCONNECTED_C && to > -55 && to < 125) tempOut = to;
+  // 85.0C la gia tri mac dinh luc cap dien cua DS18B20 (chua do xong) -> bo qua, tranh gui len cloud / canh bao sai
+  if (to != DEVICE_DISCONNECTED_C && to > -55 && to < 125 && fabsf(to - 85.0f) > 0.01f) tempOut = to;
 
   Serial.printf("[SENSOR] In: %.1fC %.0f%% | Out: %.1fC\n", tempIn, humIn, tempOut);
 }
@@ -297,17 +315,10 @@ const char PAGE_HEAD[] PROGMEM =
   "a{color:#4a2e27}small{color:#777}</style></head><body><div class='c'>";
 
 void handleRoot() {
-  int n = WiFi.scanNetworks(
-    false,  // blocking scan
-    true,   // show hidden networks
-    false,  // không giới hạn passive scan
-    300,    // thời gian quét mỗi kênh (ms)
-    0       // quét tất cả kênh
-  );
+  int n = WiFi.scanNetworks(false, true, false, 300, 0);
   String html = FPSTR(PAGE_HEAD);
   html += "<h2>AeroSense - Cau hinh WiFi</h2><form method='POST' action='/save'>";
   html += "<label>Choose WiFi network</label>";
-
   html += "<select id='s' onchange=\"document.getElementById('ssid').value=this.value\">";
   html += "<option value=''>-- Scanned " + String(n) + " wifi network(s) --</option>";
 
@@ -318,7 +329,6 @@ void handleRoot() {
   }
 
   html += "</select>";
-
   html += "<button type='button' id='btn-ref' "
           "onclick=\"this.innerText='Scanning...'; this.disabled=true; window.location.href='/?t=' + Date.now();\" "
           "style='margin-top:10px'>Refresh</button>";
@@ -353,7 +363,7 @@ void handleSave() {
   ESP.restart();
 }
 
-void handleNotFound() {  // captive portal: chuyen huong moi URL ve trang cau hinh
+void handleNotFound() {
   server.sendHeader("Location", "http://192.168.4.1/", true);
   server.send(302, "text/plain", "");
 }
@@ -435,7 +445,7 @@ void setup() {
   mqtt.setCallback(mqttCallback);
   mqtt.setBufferSize(512);
   mqtt.setKeepAlive(30);
-  mqtt.setSocketTimeout(5);  // broker khong phan hoi: khong treo vong lap qua lau
+  mqtt.setSocketTimeout(5);
 
   readSensors();
   updateLcd();
@@ -450,7 +460,6 @@ void loop() {
     return;
   }
 
-  // WiFi rot -> thu noi lai
   static unsigned long lastWifiTry = 0;
   if (WiFi.status() != WL_CONNECTED && millis() - lastWifiTry > 10000) {
     lastWifiTry = millis();

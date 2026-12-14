@@ -1,0 +1,5 @@
+========== IR LEARNED ==========
+Protocol : TOSHIBA_AC
+Bits     : 72
+State    : F2 0D 03 FC 01 70 81 00 F0 
+Decode   : Model: 0 (TOSHIBA REMOTE A), Temp: 24C, Power: On, Mode: 1 (Cool), Fan: 3 (Medium), Turbo: Off, Econo: Off, Filter: Off

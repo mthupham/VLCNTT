@@ -7,12 +7,6 @@ window.onload = function() {
   initChart();
 };
 
-function toggleAutoAdjust(enabled) {
-  document.getElementById('auto-adjust-badge').textContent = enabled ? "Enabled" : "Disabled";
-  document.getElementById('auto-adjust-badge').className = enabled ? "font-bold text-emerald-600" : "font-bold text-gray-400";
-  showToast(`Auto ΔT AC adjustment: ${enabled ? 'Activated' : 'Deactivated'}`);
-}
-
 function triggerIrPulse() {
   const beam = document.getElementById('ir-beam-indicator');
   beam.classList.remove('hidden');
@@ -166,6 +160,7 @@ function showToast(msg) {
   var lastPollError = '';
   var chartRange = '24h';
   var climateInsightLoaded = false;
+  var os = { ready: false, err: '', api: null };
 
   function toast(msg) { if (typeof window.showToast === 'function') window.showToast(msg); else console.log(msg); }
   function $(id) { return document.getElementById(id); }
@@ -313,6 +308,9 @@ function showToast(msg) {
     }).catch(function (e) { if (note) note.textContent = 'Cannot read stored data: ' + e.message; });
   }
 
+  function validTemp(v) { return isNum(v) && v > 0 && v < 80 ? v : null; }   // bo 0 / 85 (gia tri loi cua cam bien)
+  function validHum(v) { return isNum(v) && v > 0 && v <= 100 ? v : null; }
+
   function loadHistory(range) {
     chartRange = range;
     var hours = range === '7d' ? 168 : 24;
@@ -321,9 +319,9 @@ function showToast(msg) {
       if (typeof climateChart === 'undefined' || !climateChart) return;
       explainHistory(rows.length);
       climateChart.data.labels = rows.map(function (r) { return fmtLabel(r.bucket, range); });
-      climateChart.data.datasets[0].data = rows.map(function (r) { return r.temp_in; });
-      climateChart.data.datasets[1].data = rows.map(function (r) { return r.temp_out; });
-      climateChart.data.datasets[2].data = rows.map(function (r) { return r.hum_in; });
+      climateChart.data.datasets[0].data = rows.map(function (r) { return validTemp(r.temp_in); });
+      climateChart.data.datasets[1].data = rows.map(function (r) { return validTemp(r.temp_out); });
+      climateChart.data.datasets[2].data = rows.map(function (r) { return validHum(r.hum_in); });
       climateChart.data.datasets.forEach(function (ds) { ds.spanGaps = true; });
       climateChart.update();
     }).catch(function (e) { toast('Chart: ' + e.message); });
@@ -428,8 +426,66 @@ function showToast(msg) {
     });
   }
 
-  /* ---------------- 4. OneSignal web push ---------------- */
-  var os = { ready: false, err: '', api: null };
+  /* ---------------- 4. Nguong canh bao push (YC07) ---------------- */
+  function currentUser() {
+    try { return JSON.parse(localStorage.getItem(USER_KEY) || 'null'); } catch (e) { return null; }
+  }
+
+  function renderDeltaStatus(s) {
+    var e = $('delta-alert-status'); if (!e) return;
+    var dl = s && Number(s.delta_alert);
+    var on = !!(s && s.enabled !== false && isNum(dl) && dl > 0);
+    e.textContent = on ? ('\u2265 ' + dl + '\u00b0C') : 'Off';
+    e.className = 'font-bold ' + (on ? 'text-emerald-600' : 'text-gray-400');
+  }
+
+  function loadAlertSettings() {
+    return apiGet('/api/alert-settings').then(function (r) {
+      var s = (r && r.settings) || {};
+      if ($('alert-temp-high')) $('alert-temp-high').value = s.temp_high;
+      if ($('alert-hum-high')) $('alert-hum-high').value = s.hum_high;
+      if ($('alert-delta')) $('alert-delta').value = (s.delta_alert && Number(s.delta_alert) > 0) ? s.delta_alert : '';
+      if ($('alert-enabled')) $('alert-enabled').checked = s.enabled !== false;
+      if ($('alert-device-status')) $('alert-device-status').checked = s.notify_device_status !== false;
+      renderDeltaStatus(s);
+      setText('alert-status', r.saved
+        ? 'Thresholds saved. You will get a push when a reading reaches them.'
+        : 'Not saved yet - you will not receive threshold alerts until you save.');
+    }).catch(function (e) {
+      setText('alert-status', 'Could not load thresholds: ' + e.message);
+    });
+  }
+
+  window.saveAlertSettings = function () {
+    var t = Number($('alert-temp-high').value), h = Number($('alert-hum-high').value);
+    var dRaw = $('alert-delta').value.trim();
+    var d = dRaw === '' ? null : Number(dRaw);
+    if (!isFinite(t) || t < 0 || t > 80) { toast('Temperature threshold must be between 0 and 80 \u00b0C.'); return; }
+    if (!isFinite(h) || h < 0 || h > 100) { toast('Humidity threshold must be between 0 and 100 %.'); return; }
+    if (d !== null && (!isFinite(d) || d < 0 || d > 30)) { toast('\u0394T alert must be between 0 and 30 \u00b0C (blank = off).'); return; }
+    var payload = {
+      enabled: $('alert-enabled').checked,
+      temp_high: t,
+      hum_high: h,
+      delta_alert: d,
+      notify_device_status: $('alert-device-status').checked
+    };
+    var btn = $('save-alert-settings'); if (btn) btn.disabled = true;
+    return apiPost('/api/alert-settings', payload).then(function (r) {
+      renderDeltaStatus(r && r.settings);
+      setText('alert-status', 'Thresholds saved. You will get a push when a reading reaches them.');
+      toast('Alert thresholds saved.');
+    }).catch(function (e) {
+      toast('Could not save thresholds: ' + e.message);
+    }).then(function () { if (btn) btn.disabled = false; });
+  };
+
+  function logout() {
+    try { if (os.api && os.ready) os.api.logout(); } catch (e) {}   // thiet bi nay khong con nhan push cua user cu
+    redirectToLogin();
+  }
+
+  /* ---------------- 5. OneSignal web push ---------------- */
 
   function subInfo() {
     if (!os.api) return { perm: false, id: null, opted: false };
@@ -474,6 +530,8 @@ function showToast(msg) {
         notifyButton: { enable: false }
       }).then(function () {
         os.ready = true;
+        var cu = currentUser();
+        if (cu && cu.id) OneSignal.login(cu.id);   // external_id = Supabase user id -> backend gui push dung nguoi
         OneSignal.Notifications.addEventListener('permissionChange', refreshBell);
         if (OneSignal.User && OneSignal.User.PushSubscription) {
           OneSignal.User.PushSubscription.addEventListener('change', refreshBell);
@@ -574,14 +632,16 @@ function showToast(msg) {
       var u = JSON.parse(localStorage.getItem(USER_KEY) || 'null');
       var name = u && u.user_metadata && u.user_metadata.username;
       var av = document.querySelector('header .rounded-full.bg-\\[\\#a5bcd6\\]');
-      if (av && name) { av.textContent = name.slice(0, 2).toUpperCase(); av.title = name + ' (click to log out)'; av.style.cursor = 'pointer'; av.addEventListener('click', redirectToLogin); }
+      if (av && name) { av.textContent = name.slice(0, 2).toUpperCase(); av.title = name + ' (click to log out)'; av.style.cursor = 'pointer'; av.addEventListener('click', logout); }
       var em = $('alert-email'); if (em && u && u.email) em.value = u.email;     // email that cua nguoi dung
     } catch (e) {}
-    var log = $('push-log-container'); if (log) log.innerHTML = '';
+    var log = $('push-log-container');
+    if (log) log.innerHTML = '<p class="text-xs text-gray-400">Alerts are delivered to your phone as push notifications.</p>';
   }
 
   function start() {
     prepareUi();
+    loadAlertSettings();
     loadClimateInsight();
     setInterval(loadClimateInsight, 5 * 60 * 1000);
     apiGet('/api/email-report/schedule').then(function (result) {

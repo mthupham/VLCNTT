@@ -124,8 +124,8 @@
         <p class="text-xs text-gray-600 mt-2 leading-relaxed" id="delta-recommendation">Waiting for live readings from the ESP32.</p>
 
         <div class="mt-4 pt-3 border-t border-gray-200/60 flex items-center justify-between text-xs">
-          <span class="text-[#48372f] font-medium">Auto-Adjust Status</span>
-          <span class="font-bold text-emerald-600" id="auto-adjust-badge">Enabled</span>
+          <span class="text-[#48372f] font-medium">ΔT push alert</span>
+          <span class="font-bold text-gray-400" id="delta-alert-status">Off</span>
         </div>
       </div>
     </div>
@@ -185,18 +185,6 @@
               <button onclick="setAcMode('Fan')" class="mode-btn btn-secondary text-xs px-2 py-1.5 text-center">Fan</button>
               <button onclick="setAcMode('Dry')" class="mode-btn btn-secondary text-xs px-2 py-1.5 text-center">Dry</button>
             </div>
-          </div>
-
-          <!-- Auto ΔT Temperature Adjustment Toggle -->
-          <div class="flex items-center justify-between p-3 bg-[#f4f3ee] rounded-xl border border-gray-200">
-            <div>
-              <div class="text-xs font-bold text-[#4a2e27]">Auto ΔT Optimization</div>
-              <div class="text-[11px] text-gray-500">Auto-adjust AC based on outdoor sensor</div>
-            </div>
-            <label class="relative inline-flex items-center cursor-pointer">
-              <input type="checkbox" id="auto-adjust-toggle" checked onchange="toggleAutoAdjust(this.checked)" class="sr-only peer">
-              <div class="w-9 h-5 bg-gray-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#340d1a]"></div>
-            </label>
           </div>
         </div>
 
@@ -331,6 +319,26 @@
             <label class="font-bold text-[#4a2e27] block mb-1">High Humidity Threshold (%)</label>
             <input type="number" id="alert-hum-high" value="85" class="w-full p-2 border border-gray-300 rounded-xl bg-[#f4f3ee] outline-none focus:border-[#a5bcd6]">
           </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 mt-3 text-xs">
+          <div>
+            <label class="font-bold text-[#4a2e27] block mb-1">ΔT alert (°C, blank = off)</label>
+            <input type="number" id="alert-delta" min="0" max="30" step="0.5" placeholder="e.g. 5" class="w-full p-2 border border-gray-300 rounded-xl bg-[#f4f3ee] outline-none focus:border-[#a5bcd6]">
+          </div>
+          <div class="flex flex-col justify-end gap-1.5">
+            <label class="flex items-center gap-2 font-semibold text-[#4a2e27]">
+              <input type="checkbox" id="alert-enabled" checked class="accent-[#340d1a]"> Enable push alerts
+            </label>
+            <label class="flex items-center gap-2 font-semibold text-[#4a2e27]">
+              <input type="checkbox" id="alert-device-status" checked class="accent-[#340d1a]"> ESP32 online/offline
+            </label>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 my-3">
+          <button id="save-alert-settings" type="button" onclick="saveAlertSettings()" class="authentication-button">Save alert thresholds</button>
+          <p id="alert-status" class="text-xs text-gray-500">Loading your thresholds...</p>
         </div>
 
         <!-- Push Logs List -->
