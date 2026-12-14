@@ -363,7 +363,7 @@ function showToast(msg) {
 
       if (!byDate[dateKey]) byDate[dateKey] = { temps: [], humidities: [] };
       if (isNum(row.pred_temp_in)) byDate[dateKey].temps.push(row.pred_temp_in);
-      if (isNum(row.pred_hum_in)) byDate[dateKey].humidities.push(row.pred_hum_in);
+      if (isNum(row.pred_hump_in)) byDate[dateKey].humidities.push(row.pred_hump_in);
     });
 
     var forecastDates = Object.keys(byDate).sort().slice(0, 3);
@@ -395,7 +395,7 @@ function showToast(msg) {
       }
       if (isNum(recommendation.peak_temp_in)) {
         detail += ' (peak indoor temperature ' + recommendation.peak_temp_in.toFixed(1) + '°C';
-        if (isNum(recommendation.peak_hum_in)) detail += ', humidity ' + Math.round(recommendation.peak_hum_in) + '%';
+        if (isNum(recommendation.peak_hump_in)) detail += ', humidity ' + Math.round(recommendation.peak_hump_in) + '%';
         detail += ')';
       }
       setText('forecast-insight-text', detail + '.');
