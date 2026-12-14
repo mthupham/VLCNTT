@@ -86,8 +86,8 @@ def run_training() -> dict:
     y_temp = df.loc[valid_mask, "natural_temp_in"]
     y_hump = df.loc[valid_mask, "natural_hum_in"]
 
-    if len(X_train) < 24:
-        raise ValueError(f"Dữ liệu tự nhiên quá ít ({len(X_train)} giờ), cần tối thiểu 24 giờ để train.")
+    if len(X_train) < 10:
+        raise ValueError(f"Dữ liệu tự nhiên quá ít ({len(X_train)} giờ), cần tối thiểu 10 giờ để train.")
 
     # 4. Huấn luyện Ridge Regression (chống overfitting cho dữ liệu ít)
     model_temp = make_pipeline(StandardScaler(), Ridge(alpha=10.0))

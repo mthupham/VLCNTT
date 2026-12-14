@@ -108,6 +108,36 @@ async function sendEmail(e) {
     }
 }
 
+async function saveEmailSchedule() {
+    const form = document.getElementById('email-report-form');
+    if (!form.reportValidity()) return;
+
+    const button = document.getElementById('save-email-schedule');
+    const payload = {
+        email: document.getElementById('alert-email').value.trim(),
+        weekday: Number(document.getElementById('email-report-weekday').value),
+        time: document.getElementById('email-report-time').value,
+        enabled: document.getElementById('email-report-enabled').checked
+    };
+
+    if (button) button.disabled = true;
+    try {
+        const result = await apiPost('/api/email-report/schedule', payload);
+        const schedule = result.schedule || payload;
+        const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+        const status = document.getElementById('email-report-schedule-status');
+        const message = schedule.enabled
+            ? 'Weekly report ' + (days[schedule.weekday - 1] || '') + ' at ' + schedule.time + ' (Vietnam time).'
+            : 'Automatic weekly report is disabled.';
+        if (status) status.textContent = message;
+        showToast(result.message || 'Weekly report schedule saved.');
+    } catch (error) {
+        showToast('Could not save report schedule: ' + error.message);
+    } finally {
+        if (button) button.disabled = false;
+    }
+}
+
 // Toast System
 let toastTimeout;
 function showToast(msg) {
@@ -135,6 +165,7 @@ function showToast(msg) {
   var sendTimer = null;
   var lastPollError = '';
   var chartRange = '24h';
+  var climateInsightLoaded = false;
 
   function toast(msg) { if (typeof window.showToast === 'function') window.showToast(msg); else console.log(msg); }
   function $(id) { return document.getElementById(id); }
@@ -307,6 +338,96 @@ function showToast(msg) {
     loadHistory(tf);
   };
 
+  /* ---------------- Climate forecast from Node-RED ---------------- */
+  function localDateKey(date) {
+    var month = String(date.getMonth() + 1).padStart(2, '0');
+    var day = String(date.getDate()).padStart(2, '0');
+    return date.getFullYear() + '-' + month + '-' + day;
+  }
+
+  function renderClimateInsight(response) {
+    var insight = response.insight;
+    if (!insight || !Array.isArray(insight.hourly_forecast)) {
+      throw new Error('Node-RED returned an invalid forecast response.');
+    }
+
+    var today = new Date();
+    today.setHours(0, 0, 0, 0);
+    var tomorrowKey = localDateKey(new Date(today.getTime() + 24 * 60 * 60 * 1000));
+    var byDate = {};
+
+    insight.hourly_forecast.forEach(function (row) {
+      if (!row || typeof row.timestamp !== 'string') return;
+      var dateKey = row.timestamp.slice(0, 10);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(dateKey) || dateKey < tomorrowKey) return;
+
+      if (!byDate[dateKey]) byDate[dateKey] = { temps: [], humidities: [] };
+      if (isNum(row.pred_temp_in)) byDate[dateKey].temps.push(row.pred_temp_in);
+      if (isNum(row.pred_hum_in)) byDate[dateKey].humidities.push(row.pred_hum_in);
+    });
+
+    var forecastDates = Object.keys(byDate).sort().slice(0, 3);
+    for (var i = 0; i < 3; i++) {
+      var dateKey = forecastDates[i];
+      var bucket = dateKey ? byDate[dateKey] : null;
+      var label = i === 0 ? 'Tomorrow' : 'Day +' + (i + 1);
+      setText('forecast-day-' + (i + 1) + '-label', label);
+
+      var avgTemp = bucket && bucket.temps.length
+        ? bucket.temps.reduce(function (sum, value) { return sum + value; }, 0) / bucket.temps.length
+        : null;
+      var avgHumidity = bucket && bucket.humidities.length
+        ? bucket.humidities.reduce(function (sum, value) { return sum + value; }, 0) / bucket.humidities.length
+        : null;
+
+      setText('forecast-temp-' + (i + 1), avgTemp === null ? '--' : avgTemp.toFixed(1));
+      setText('forecast-humidity-' + (i + 1), avgHumidity === null ? '--' : String(Math.round(avgHumidity)));
+    }
+
+    var recommendations = Array.isArray(insight.ac_recommendations)
+      ? insight.ac_recommendations
+      : [];
+    if (recommendations.length) {
+      var recommendation = recommendations[0];
+      var detail = 'AC recommendation: ' + recommendation.recommended_mode;
+      if (recommendation.date && recommendation.start_time && recommendation.end_time) {
+        detail += ' on ' + recommendation.date + ', ' + recommendation.start_time + '–' + recommendation.end_time;
+      }
+      if (isNum(recommendation.peak_temp_in)) {
+        detail += ' (peak indoor temperature ' + recommendation.peak_temp_in.toFixed(1) + '°C';
+        if (isNum(recommendation.peak_hum_in)) detail += ', humidity ' + Math.round(recommendation.peak_hum_in) + '%';
+        detail += ')';
+      }
+      setText('forecast-insight-text', detail + '.');
+    } else {
+      setText('forecast-insight-text', 'No AC recommendation for the next 72 hours based on the current discomfort threshold.');
+    }
+
+    var updatedAt = response.updated_at ? new Date(response.updated_at) : null;
+    setText(
+      'forecast-updated-at',
+      updatedAt && !isNaN(updatedAt.getTime())
+        ? 'Forecast updated ' + updatedAt.toLocaleString()
+        : 'Forecast updated'
+    );
+    climateInsightLoaded = true;
+  }
+
+  function loadClimateInsight() {
+    return apiGet('/api/climate-insight').then(function (response) {
+      if (!response || response.status !== 'ok') {
+        throw new Error((response && response.message) || 'Forecast data is not available.');
+      }
+      renderClimateInsight(response);
+    }).catch(function (error) {
+      setText('forecast-updated-at', 'Forecast unavailable: ' + error.message);
+      if (!climateInsightLoaded) {
+        setText('forecast-insight-text', 'Could not load forecast: ' + error.message);
+      }
+      console.error('Climate forecast request failed:', error);
+    });
+  }
+
   /* ---------------- 4. OneSignal web push ---------------- */
   var os = { ready: false, err: '', api: null };
 
@@ -461,14 +582,28 @@ function showToast(msg) {
 
   function start() {
     prepareUi();
-    apiGet('/api/email-alerts').then(function (result) {
-      if (!result || !result.settings) return;
+    loadClimateInsight();
+    setInterval(loadClimateInsight, 5 * 60 * 1000);
+    apiGet('/api/email-report/schedule').then(function (result) {
+      if (!result || !result.schedule) return;
+      var schedule = result.schedule;
       var email = $('alert-email');
-      var enabled = $('email-alert-enable');
-      if (email) email.value = result.settings.email;
-      if (enabled) enabled.checked = result.settings.enabled;
+      var weekday = $('email-report-weekday');
+      var time = $('email-report-time');
+      var enabled = $('email-report-enabled');
+      if (email) email.value = schedule.email;
+      if (weekday) weekday.value = String(schedule.weekday);
+      if (time) time.value = schedule.time;
+      if (enabled) enabled.checked = schedule.enabled;
+      var days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+      setText(
+        'email-report-schedule-status',
+        schedule.enabled
+          ? 'Weekly report ' + (days[schedule.weekday - 1] || '') + ' at ' + schedule.time + ' (Vietnam time).'
+          : 'Automatic weekly report is disabled.'
+      );
     }).catch(function (e) {
-      toast('Could not load email alert settings: ' + e.message);
+      setText('email-report-schedule-status', 'Could not load schedule: ' + e.message);
     });
     apiGet('/api/config', { auth: false }).then(function (c) {
       cfg = c || cfg; initPush();

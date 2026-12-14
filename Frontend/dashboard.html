@@ -244,7 +244,8 @@
           <h3 class="text-xl font-bold text-[#4a2e27]">3-Day Climate Forecast & Smart Recommendations</h3>
         </div>
         <div class="text-xs text-gray-500">
-          Model: Timeseries Holt-Winters / LSTM Predictive Model
+          <div>Model: Timeseries Holt-Winters / LSTM Predictive Model</div>
+          <div id="forecast-updated-at">Waiting for forecast data</div>
         </div>
       </div>
 
@@ -253,9 +254,9 @@
         <!-- Tomorrow -->
         <div class="p-3.5 bg-[#f4f3ee] rounded-xl border border-gray-200 flex justify-between items-center">
           <div>
-            <div class="text-xs font-bold text-gray-500 uppercase">Tomorrow</div>
-            <div class="text-lg font-bold text-[#340d1a]">--<span class="text-xs font-normal text-gray-500"></span></div>
-            <div class="text-xs text-gray-600">Humidity --</div>
+            <div id="forecast-day-1-label" class="text-xs font-bold text-gray-500 uppercase">Tomorrow</div>
+            <div class="text-lg font-bold text-[#340d1a]"><span id="forecast-temp-1">--</span>°C</div>
+            <div class="text-xs text-gray-600">Humidity <span id="forecast-humidity-1">--</span>%</div>
           </div>
           <div class="text-amber-600">
             <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -268,9 +269,9 @@
         <!-- Day +2 -->
         <div class="p-3.5 bg-[#f4f3ee] rounded-xl border border-gray-200 flex justify-between items-center">
           <div>
-            <div class="text-xs font-bold text-gray-500 uppercase">Day +2</div>
-            <div class="text-lg font-bold text-[#340d1a]">--<span class="text-xs font-normal text-gray-500"></span></div>
-            <div class="text-xs text-gray-600">Humidity --</div>
+            <div id="forecast-day-2-label" class="text-xs font-bold text-gray-500 uppercase">Day +2</div>
+            <div class="text-lg font-bold text-[#340d1a]"><span id="forecast-temp-2">--</span>°C</div>
+            <div class="text-xs text-gray-600">Humidity <span id="forecast-humidity-2">--</span>%</div>
           </div>
           <div class="text-blue-500">
             <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -283,9 +284,9 @@
         <!-- Day +3 -->
         <div class="p-3.5 bg-[#f4f3ee] rounded-xl border border-gray-200 flex justify-between items-center">
           <div>
-            <div class="text-xs font-bold text-gray-500 uppercase">Day +3</div>
-            <div class="text-lg font-bold text-[#340d1a]">--<span class="text-xs font-normal text-gray-500"></span></div>
-            <div class="text-xs text-gray-600">Humidity --</div>
+            <div id="forecast-day-3-label" class="text-xs font-bold text-gray-500 uppercase">Day +3</div>
+            <div class="text-lg font-bold text-[#340d1a]"><span id="forecast-temp-3">--</span>°C</div>
+            <div class="text-xs text-gray-600">Humidity <span id="forecast-humidity-3">--</span>%</div>
           </div>
           <div class="text-amber-500">
             <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -302,7 +303,7 @@
         </span>
         <div class="text-xs leading-relaxed">
           <strong class="text-[#a5bcd6] block text-sm mb-0.5">AI Climate Insight:</strong>
-          No forecast available yet. It will appear once the prediction service has enough stored history.
+          <span id="forecast-insight-text">No forecast available yet. It will appear once the prediction service has enough stored history.</span>
         </div>
       </div>
     </div>
@@ -366,13 +367,41 @@
           </div>
         </div>
 
-        <form onsubmit="sendEmail(event)" class="space-y-3 text-xs">
+        <form id="email-report-form" onsubmit="sendEmail(event)" class="space-y-3 text-xs">
           <div>
             <label class="font-bold text-[#4a2e27] block mb-1">Target Alert Email</label>
             <input type="email" id="alert-email" value="admin@aerosense-home.com" required class="w-full p-2 border border-gray-300 rounded-xl bg-[#f4f3ee] outline-none focus:border-[#a5bcd6]">
           </div>
 
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="email-report-weekday" class="font-bold text-[#4a2e27] block mb-1">Weekly report day</label>
+              <select id="email-report-weekday" class="w-full p-2 border border-gray-300 rounded-xl bg-[#f4f3ee] outline-none focus:border-[#a5bcd6]">
+                <option value="1">Monday</option>
+                <option value="2">Tuesday</option>
+                <option value="3">Wednesday</option>
+                <option value="4">Thursday</option>
+                <option value="5">Friday</option>
+                <option value="6">Saturday</option>
+                <option value="7">Sunday</option>
+              </select>
+            </div>
+            <div>
+              <label for="email-report-time" class="font-bold text-[#4a2e27] block mb-1">Send time (Vietnam)</label>
+              <input type="time" id="email-report-time" value="09:00" required class="w-full p-2 border border-gray-300 rounded-xl bg-[#f4f3ee] outline-none focus:border-[#a5bcd6]">
+            </div>
+          </div>
+
+          <label class="flex items-center gap-2 font-semibold text-[#4a2e27]">
+            <input type="checkbox" id="email-report-enabled" checked class="accent-[#340d1a]">
+            Enable automatic weekly report
+          </label>
+          <p id="email-report-schedule-status" class="text-gray-500">No automatic schedule saved.</p>
+
           <div class="flex gap-2 pt-1">
+            <button id="save-email-schedule" type="button" onclick="saveEmailSchedule()" class="btn-secondary flex-1 py-2">
+              Save weekly schedule
+            </button>
             <button type="submit" class="authentication-button flex-1 py-2">
               Send to Email: 7-day report
             </button>
