@@ -1,9 +1,9 @@
 /*
-- AeroSense - Dieu hoa thong minh (ESP32) - Phien ban TOSHIBA AC
+- AeroSense - Dieu hoa thong minh (ESP32)
 - ---------------------------------------------------------------
 - Chuc nang:
 -  - DHT11  (trong phong)  -> ESP -> MQTT -> Backend -> Web      (Luong 1)
--  - Web -> Backend -> MQTT -> ESP -> IR Toshiba AC              (Luong 2)
+-  - Web -> Backend -> MQTT -> ESP -> IR Daikin (280-bit)         (Luong 2)
 -  - DS18B20 (ngoai phong) -> ESP -> LCD 16x2                    (YC01)
 -  - Web server tu xay dung de cau hinh WiFi (captive portal)    (YC11/12)
  *
@@ -39,7 +39,7 @@
 #include <LiquidCrystal_I2C.h>
 #include <IRremoteESP8266.h>
 #include <IRsend.h>
-#include <ir_Toshiba.h>
+#include <ir_Daikin.h>
 
 // ======================== PIN & HANG SO ========================
 #define PIN_DHT 15
@@ -63,7 +63,7 @@ DHT dht(PIN_DHT, DHT_TYPE);
 OneWire oneWire(PIN_DS18B20);
 DallasTemperature ds18b20(&oneWire);
 LiquidCrystal_I2C lcd(LCD_ADDR, 16, 2);
-IRToshibaAC ac(PIN_IR);
+IRDaikinESP ac(PIN_IR);  // Chuan Daikin 280-bit (35 bytes)
 
 WiFiClient wifiClient;
 PubSubClient mqtt(wifiClient);
@@ -82,11 +82,13 @@ struct Config {
 
 // ======================== TRANG THAI ========================
 bool portalMode = false;
+
 float tempIn = NAN, humIn = NAN, tempOut = NAN;
 
+// Trang thai may lanh
 struct AcState {
   bool power = false;
-  uint8_t temp = 24;
+  uint8_t temp = 25;
   String mode = "cool";
   String fan = "auto";
   bool swing = false;
@@ -156,52 +158,48 @@ void updateLcd() {
   lcd.print(String(l2) + "                ");
 }
 
-// ======================== DIEU KHIEN MAY LANH TOSHIBA (IR) ========================
+// ======================== DIEU KHIEN MAY LANH (IR) ========================
 uint8_t modeFromString(const String &m) {
-  if (m == "heat") return kToshibaAcHeat;
-  if (m == "dry") return kToshibaAcDry;
-  if (m == "fan") return kToshibaAcFan;
-  if (m == "auto") return kToshibaAcAuto;
-  return kToshibaAcCool;
+  if (m == "heat") return kDaikinHeat;
+  if (m == "dry") return kDaikinDry;
+  if (m == "fan") return kDaikinFan;
+  if (m == "auto") return kDaikinAuto;
+  return kDaikinCool;
 }
 
 uint8_t fanFromString(const String &f) {
-  if (f == "low" || f == "min") return kToshibaAcFanMin;
-  if (f == "med" || f == "mid") return kToshibaAcFanMed;
-  if (f == "high" || f == "max") return kToshibaAcFanMax;
-  return kToshibaAcFanAuto;
+  if (f == "low" || f == "min") return kDaikinFanMin;
+  if (f == "med" || f == "mid") return kDaikinFanMed;
+  if (f == "high" || f == "max") return kDaikinFanMax;
+  if (f == "quiet") return kDaikinFanQuiet;
+  return kDaikinFanAuto;
 }
 
 void sendIr() {
-  if (!acState.power) {
-    // Khi tat may lanh: chi gui duy nhat lenh OFF
+  if (acState.power) {
+    ac.on();
+  } else {
     ac.off();
-    ac.send();
-    Serial.println("[IR-TOSHIBA] OFF");
-    return;
   }
-
-  // Khi bat may lanh: gui day du thong so cai dat
-  ac.on();
   ac.setMode(modeFromString(acState.mode));
   ac.setTemp(acState.temp);
   ac.setFan(fanFromString(acState.fan));
-  ac.setSwing(acState.swing ? kToshibaAcSwingOn : kToshibaAcSwingOff);
+  ac.setSwingVertical(acState.swing);
+  ac.setSwingHorizontal(acState.swing);
+
   ac.send();
 
-  Serial.println("[IR-TOSHIBA] " + ac.toString());
+  Serial.println("[IR] " + ac.toString());
 }
 
 void publishAcState() {
   if (!mqtt.connected()) return;
   JsonDocument doc;
   doc["power"] = acState.power;
-  if (acState.power) {
-    doc["temp"] = acState.temp;
-    doc["mode"] = acState.mode;
-    doc["fan"] = acState.fan;
-    doc["swing"] = acState.swing;
-  }
+  doc["temp"] = acState.temp;
+  doc["mode"] = acState.mode;
+  doc["fan"] = acState.fan;
+  doc["swing"] = acState.swing;
   char buf[200];
   size_t n = serializeJson(doc, buf, sizeof(buf));
   mqtt.publish(tIrState.c_str(), (const uint8_t *)buf, n, true);
@@ -221,23 +219,13 @@ void mqttCallback(char *topic, byte *payload, unsigned int len) {
       Serial.println("[IR] JSON loi");
       return;
     }
-
-    if (doc["power"].is<bool>()) {
-      acState.power = doc["power"];
-    }
-
-    // Chi cap nhat cac thong so khac khi lenh khong phai la tat nguon
-    if (acState.power) {
-      if (doc["temp"].is<int>()) {
-        acState.temp = constrain((int)doc["temp"], kToshibaAcMinTemp, kToshibaAcMaxTemp);
-      }
-      if (doc["mode"].is<const char *>()) acState.mode = String((const char *)doc["mode"]);
-      if (doc["fan"].is<const char *>()) acState.fan = String((const char *)doc["fan"]);
-      if (doc["swing"].is<bool>()) acState.swing = doc["swing"];
-      acState.mode.toLowerCase();
-      acState.fan.toLowerCase();
-    }
-
+    if (doc["power"].is<bool>()) acState.power = doc["power"];
+    if (doc["temp"].is<int>()) acState.temp = constrain((int)doc["temp"], 16, 30);
+    if (doc["mode"].is<const char *>()) acState.mode = String((const char *)doc["mode"]);
+    if (doc["fan"].is<const char *>()) acState.fan = String((const char *)doc["fan"]);
+    if (doc["swing"].is<bool>()) acState.swing = doc["swing"];
+    acState.mode.toLowerCase();
+    acState.fan.toLowerCase();
     sendIr();
     publishAcState();
   }
@@ -250,6 +238,7 @@ void mqttConnect() {
 
   String clientId = "aerosense-" + cfg.deviceId + "-" + String((uint32_t)ESP.getEfuseMac(), HEX);
   Serial.print("[MQTT] Ket noi " + cfg.mqttHost + " ... ");
+  // LWT: neu mat ket noi dot ngot broker se tu publish "offline"
   if (mqtt.connect(clientId.c_str(), nullptr, nullptr, tStatus.c_str(), 1, true, "offline")) {
     Serial.println("OK");
     mqtt.publish(tStatus.c_str(), "online", true);
@@ -277,15 +266,15 @@ void publishSensor() {
 
 // ======================== DOC CAM BIEN ========================
 void readSensors() {
+  // Lay ket qua DS18B20 da request tu chu ky truoc (mat 0ms)
+  float to = ds18b20.getTempCByIndex(0);
+  if (to != DEVICE_DISCONNECTED_C && to > -55 && to < 125) tempOut = to;
+  ds18b20.requestTemperatures();  // Gui lenh do cho chu ky ke tiep
+
   float h = dht.readHumidity();
   float t = dht.readTemperature();
   if (!isnan(t)) tempIn = t;
   if (!isnan(h)) humIn = h;
-
-  ds18b20.requestTemperatures();
-  float to = ds18b20.getTempCByIndex(0);
-  // 85.0C la gia tri mac dinh luc cap dien cua DS18B20 (chua do xong) -> bo qua, tranh gui len cloud / canh bao sai
-  if (to != DEVICE_DISCONNECTED_C && to > -55 && to < 125 && fabsf(to - 85.0f) > 0.01f) tempOut = to;
 
   Serial.printf("[SENSOR] In: %.1fC %.0f%% | Out: %.1fC\n", tempIn, humIn, tempOut);
 }
@@ -315,10 +304,17 @@ const char PAGE_HEAD[] PROGMEM =
   "a{color:#4a2e27}small{color:#777}</style></head><body><div class='c'>";
 
 void handleRoot() {
-  int n = WiFi.scanNetworks(false, true, false, 300, 0);
+  int n = WiFi.scanNetworks(
+    false,  // blocking scan
+    true,   // show hidden networks
+    false,  // khong gioi han passive scan
+    300,    // thoi gian quet moi kenh (ms)
+    0       // quet tat ca kenh
+  );
   String html = FPSTR(PAGE_HEAD);
   html += "<h2>AeroSense - Cau hinh WiFi</h2><form method='POST' action='/save'>";
   html += "<label>Choose WiFi network</label>";
+
   html += "<select id='s' onchange=\"document.getElementById('ssid').value=this.value\">";
   html += "<option value=''>-- Scanned " + String(n) + " wifi network(s) --</option>";
 
@@ -329,6 +325,7 @@ void handleRoot() {
   }
 
   html += "</select>";
+
   html += "<button type='button' id='btn-ref' "
           "onclick=\"this.innerText='Scanning...'; this.disabled=true; window.location.href='/?t=' + Date.now();\" "
           "style='margin-top:10px'>Refresh</button>";
@@ -363,7 +360,7 @@ void handleSave() {
   ESP.restart();
 }
 
-void handleNotFound() {
+void handleNotFound() {  // captive portal: chuyen huong moi URL ve trang cau hinh
   server.sendHeader("Location", "http://192.168.4.1/", true);
   server.send(302, "text/plain", "");
 }
@@ -431,6 +428,9 @@ void setup() {
 
   dht.begin();
   ds18b20.begin();
+  ds18b20.setWaitForConversion(false);  // Khong treo CPU 750ms khi doc nhiet do
+  ds18b20.requestTemperatures();        // Bat dau do lan dau tien
+
   ac.begin();
 
   loadConfig();
@@ -445,9 +445,8 @@ void setup() {
   mqtt.setCallback(mqttCallback);
   mqtt.setBufferSize(512);
   mqtt.setKeepAlive(30);
-  mqtt.setSocketTimeout(5);
+  mqtt.setSocketTimeout(2);
 
-  readSensors();
   updateLcd();
 }
 
@@ -460,6 +459,7 @@ void loop() {
     return;
   }
 
+  // WiFi rot -> thu noi lai
   static unsigned long lastWifiTry = 0;
   if (WiFi.status() != WL_CONNECTED && millis() - lastWifiTry > 10000) {
     lastWifiTry = millis();
